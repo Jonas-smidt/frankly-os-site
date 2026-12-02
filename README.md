@@ -31,6 +31,7 @@ The uploadable website bundle is generated into ignored `site/` by `scripts/sync
 - `om-frankly-lab.html`
 - `frankly-instore-onepager.html`
 - `frankly-instore-salgsguide.html`
+- `frankly-instore-salgsguide-v2.html`
 - `frankly-attach-rate.html`
 - `glass-lab.html`
 - `glass-surface.html`
