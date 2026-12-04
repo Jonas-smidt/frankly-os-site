@@ -1726,9 +1726,6 @@ li.so.is-judged{grid-template-areas:"q q" "v v"!important}
 /* helper round (2026-12-03): the helper is the support widget's launcher, bottom right. The page ends with room for it, and the
    view-tab strip takes back the 58 px the old header launcher reserved at tablet and phone widths. */
 html.fh-ready{scroll-padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
-/* pass 4: during a helper jump the browser's scroll anchoring is off, so a section above the target that changes size right
-   after the jump cannot pull the page away from where the guide's go() put it (daekning drifted 294 px at 390 without this) */
-html.fh-jumping{overflow-anchor:none}
 html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
 @media(max-width:1000px){html.fh-ready .vnav{flex:1 0 100%;max-width:100%}}
 @media print{html.fh-ready{scroll-padding-bottom:0}html.fh-ready .main-col{padding-bottom:0}[data-frankly-helper]{display:none!important}}
@@ -3751,12 +3748,38 @@ function stepperStart(nav,a){
   const max=nav.scrollWidth-nav.clientWidth;
   if(target>max)nav.style.setProperty('--tail',Math.ceil(target-max)+'px');
   nav.scrollLeft=target;edgeFade(nav)}
+// helper pass 7: the navigation hold, moved here from the helper so every path (go(), view tabs, door cards, the menu drawer,
+// in-page hash changes, the helper) lands like a cold load. The first visit to a view lands before that view has settled:
+// its images, fonts and reserved tile heights are measured after it is shown, so the content above the target keeps changing
+// size, and the browser's scroll anchoring then pulls the page away from the target (daekning landed at y=721 or -88 at 390).
+// For up to 2 s after a navigation, scroll anchoring is off and the target is held at its landing place: the top of the page
+// for the top ids, else the place scrollIntoView({block:'start'}) gives it (its scroll-margin plus the page's
+// scroll-padding), so a landing that was clamped by a page still too short moves into place as the page grows.
+// The hold ends at once on wheel, touch, pointer or key input, so it never fights the person.
+let navHold=null;
+const NAV_INPUT=['wheel','touchstart','pointerdown','keydown'];
+function endNavHold(){if(!navHold)return;cancelAnimationFrame(navHold.raf);NAV_INPUT.forEach(t=>window.removeEventListener(t,endNavHold,true));
+  document.documentElement.style.removeProperty('overflow-anchor');navHold=null}
+function holdNav(el,top){
+  endNavHold();
+  const px=v=>{const n=parseFloat(v);return isNaN(n)?0:n};
+  const want=px(getComputedStyle(el).scrollMarginTop)+px(getComputedStyle(document.documentElement).scrollPaddingTop);
+  document.documentElement.style.setProperty('overflow-anchor','none');
+  navHold={el,top,want,until:performance.now()+2000,raf:0};
+  NAV_INPUT.forEach(t=>window.addEventListener(t,endNavHold,{capture:true,passive:true}));
+  const tick=()=>{if(!navHold)return;
+    if(navHold.top){if(window.scrollY>0)window.scrollTo({top:0,behavior:'instant'})}
+    else{const dy=navHold.el.getBoundingClientRect().top-navHold.want;if(Math.abs(dy)>=1)window.scrollBy({top:dy,behavior:'instant'})}
+    if(performance.now()>navHold.until){endNavHold();return}
+    navHold.raf=requestAnimationFrame(tick)};
+  tick()}
+window.__navHold=()=>navHold?{id:navHold.el.id,want:navHold.want,top:navHold.top}:null;
 function go(id,opts){
   opts=opts||{};
   const el=document.getElementById(id);if(!el)return;
   const sec=el.closest('section[id],[data-view]');
   const secId=sec&&PAGES.includes(sec.id)?sec.id:id;
-  if(fullMode){openAncestors(el);el.scrollIntoView({block:'start',behavior:'instant'});setActive(secId);closeMenu();focusTarget(el);if(!opts.fromHash){try{history.replaceState(null,'','#'+id)}catch(e){}}return;}
+  if(fullMode){openAncestors(el);el.scrollIntoView({block:'start',behavior:'instant'});holdNav(el,false);setActive(secId);closeMenu();focusTarget(el);if(!opts.fromHash){try{history.replaceState(null,'','#'+id)}catch(e){}}return;}
   const v=viewOf(el)||'forside';
   const sp=el.closest('[data-step-panel]');
   if(sp)showStep(sp.dataset.stepPanel);else if(v==='salget')showStep(curStep);
@@ -3767,7 +3790,8 @@ function go(id,opts){
   closeMenu();
   const doScroll=()=>{if(TOP_IDS.has(id))window.scrollTo({top:0,behavior:'instant'});else el.scrollIntoView({block:'start',behavior:'instant'})};
   doScroll();
-  if(document.readyState!=='complete'){window.addEventListener('load',()=>{if(activeId===secId)requestAnimationFrame(doScroll)},{once:true})}
+  holdNav(el,TOP_IDS.has(id));
+  if(document.readyState!=='complete'){window.addEventListener('load',()=>{if(activeId===secId)requestAnimationFrame(()=>{doScroll();if(navHold&&navHold.el===el)holdNav(el,TOP_IDS.has(id))})},{once:true})}
   focusTarget(el);
   if(!opts.fromHash){try{history.replaceState(null,'','#'+id)}catch(e){}}
 }
@@ -4165,41 +4189,9 @@ p.body:last-of-type{margin-bottom:16px}
   function jump(id) {
     if (!document.getElementById(id) || typeof window.go !== "function") return;
     if (location.hash !== "#" + id) { try { history.pushState(null, "", "#" + id); } catch (e) {} }
-    var html = document.documentElement;
-    html.classList.add("fh-jumping");
+    // pass 7: the guide's own go() holds the landing (and guards scroll anchoring) for every navigation path; no hold here
     window.go(id, { fromHash: true });
     close(false);
-    holdLanding(id);
-  }
-  // pass 5: the first jump into a view lands before that view has settled (its images, fonts and reserved tile heights are
-  // measured after it is shown), so the content above the target keeps changing size for a moment. For up to 2 s after a
-  // jump the target is held where the guide's go() put it: a target go() placed at the top of the page (scroll 0) stays
-  // at the top, any other target keeps its distance from the top of the viewport. Scroll anchoring stays off meanwhile.
-  // The hold ends at once when the person scrolls, taps or presses a key, so it never fights them.
-  var hold = null;
-  function endHold() {
-    if (!hold) return;
-    cancelAnimationFrame(hold.raf);
-    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (t) { window.removeEventListener(t, endHold, true); });
-    document.documentElement.classList.remove("fh-jumping");
-    hold = null;
-  }
-  function holdLanding(id) {
-    endHold();
-    var el = document.getElementById(id);
-    if (!el) { document.documentElement.classList.remove("fh-jumping"); return; }
-    hold = { el: el, top: window.scrollY < 1, want: el.getBoundingClientRect().top, until: performance.now() + 2000, raf: 0 };
-    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (t) { window.addEventListener(t, endHold, true); });
-    (function tick() {
-      if (!hold) return;
-      if (hold.top) { if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" }); }
-      else {
-        var d = hold.el.getBoundingClientRect().top - hold.want;
-        if (Math.abs(d) >= 1) window.scrollBy({ top: d, behavior: "instant" });
-      }
-      if (performance.now() > hold.until) { endHold(); return; }
-      hold.raf = requestAnimationFrame(tick);
-    })();
   }
 
   launcher.addEventListener("click", function () {
