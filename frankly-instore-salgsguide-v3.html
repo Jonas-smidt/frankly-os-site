@@ -1686,9 +1686,12 @@ li.so.is-judged{grid-template-areas:"q q" "v v"!important}
 .ts-stage[hidden]{display:none}
 .ts-stage::before{content:"";position:absolute;top:-8px;left:calc((var(--ti,0) + .5) * (100% + 16px) / 4 - 8px - 8px);width:16px;height:16px;background:var(--calm-pink);transform:rotate(45deg);border-radius:3px}
 .ts-stage-t{margin:0;font-size:17px;line-height:1.5;max-width:70ch}
+.ts-stack{display:grid;min-width:0}.ts-stack>.ts-stage-t{grid-area:1/1;align-self:center}
+.ts-ghost{grid-area:1/1;margin:0;font-size:17px;line-height:1.5;max-width:70ch;visibility:hidden;pointer-events:none}
+.ts-stage.ts-hold>.ts-next[hidden]{display:inline-flex;visibility:hidden}
 .content.full-mode .ts-stage{display:none!important}
 @media(max-width:1000px){.ts-stage::before{display:none}}
-@media(max-width:700px){.ts-stage{flex-direction:column;align-items:flex-start;padding:18px}.ts-stage-t{font-size:16px}}
+@media(max-width:700px){.ts-stage{flex-direction:column;align-items:flex-start;padding:18px}.ts-stage-t{font-size:16px}.ts-ghost{font-size:16px}.ts-stack>.ts-stage-t{align-self:start}}
 
 /* ── fb4 · payment way cards: one anatomy, one height in every state ── */
 .ways .waycard{min-height:var(--wayh,0px)}
@@ -4449,8 +4452,8 @@ document.querySelectorAll('.hrow').forEach(r=>pin(r.querySelector(':scope>h1,:sc
 (()=>{const g=document.querySelector('#samtale .talkgrid');if(!g)return;const cards=[...g.querySelectorAll(':scope>.talkcard')];if(cards.length<2)return;
   g.classList.add('ts');
   const track=document.createElement('div');track.className='ts-track';track.setAttribute('aria-hidden','true');track.innerHTML='<i class="ts-fill"></i>';g.insertBefore(track,g.firstChild);
-  const stage=document.createElement('div');stage.className='ts-stage';stage.id=nid('ts-stage');stage.hidden=true;
-  stage.innerHTML='<p class="ts-stage-t"></p><button type="button" class="ts-next" data-v2-micro><span>Næste</span><span class="tn-ic" aria-hidden="true">'+ARROW+'</span></button>';g.appendChild(stage);
+  const stage=document.createElement('div');stage.className='ts-stage ts-hold';stage.id=nid('ts-stage');stage.hidden=true;
+  stage.innerHTML='<div class="ts-stack"><p class="ts-stage-t"></p>'+cards.map(c=>{const p=c.querySelector(':scope>p');return '<p class="ts-ghost" aria-hidden="true">'+(p?p.innerHTML:'')+'</p>'}).join('')+'</div><button type="button" class="ts-next" data-v2-micro><span>Næste</span><span class="tn-ic" aria-hidden="true">'+ARROW+'</span></button>';g.appendChild(stage);
   const txt=stage.querySelector('.ts-stage-t'),nx=stage.querySelector('.ts-next');
   const live=document.createElement('p');live.className='sr-only';live.setAttribute('aria-live','polite');live.setAttribute('data-v2-micro','');g.after(live);
   let cur=-1;
