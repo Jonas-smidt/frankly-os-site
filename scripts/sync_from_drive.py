@@ -48,6 +48,9 @@ UPLOADABLE_HTML = (
     # 20261207-danish-native-instore-preview): read-in-context preview, noindex meta +
     # robots-Disallowed, no links from other pages, no shelf card.
     pathlib.Path("frankly-instore-salgsguide-v2-native-preview.html"),
+    # v3 = v2 with the Danish-native copy (Jonas 2026-12-07 "ja lig den ind men lav en v 3
+    # tak"; run 20261207-instore-salgsguide-v3): v2 unchanged; robots-Disallowed like v2.
+    pathlib.Path("frankly-instore-salgsguide-v3.html"),
     pathlib.Path("frankly-attach-rate.html"),
     pathlib.Path("glass-lab.html"),
     pathlib.Path("glass-surface.html"),
