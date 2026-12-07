@@ -1792,6 +1792,36 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
 @media (prefers-reduced-motion:reduce){.vh-art--film:has(>video.ofilm[data-ofilm="console"]),.door-art--film:has(>video.ofilm[data-ofilm="console"]),.fo-art--film:has(>video.ofilm[data-ofilm="console"]){background-color:rgb(255,211,228)!important}.vh-art--film:has(>video.ofilm[data-ofilm="headphones"]),.door-art--film:has(>video.ofilm[data-ofilm="headphones"]),.fo-art--film:has(>video.ofilm[data-ofilm="headphones"]){background-color:rgb(255,211,228)!important}.vh-art--film:has(>video.ofilm[data-ofilm="laptop"]),.door-art--film:has(>video.ofilm[data-ofilm="laptop"]),.fo-art--film:has(>video.ofilm[data-ofilm="laptop"]){background-color:rgb(255,211,228)!important}.vh-art--film:has(>video.ofilm[data-ofilm="mainvisual"]),.door-art--film:has(>video.ofilm[data-ofilm="mainvisual"]),.fo-art--film:has(>video.ofilm[data-ofilm="mainvisual"]){background-color:rgb(255,211,226)!important}}
 /* re-captured app shots: never wider than intrinsic/2, so they stay 2x-sharp */
 .shot.cap-454{max-width:454px!important}.shot.cap-511{max-width:511px!important}.shot.cap-517{max-width:517px!important}
+/* ══ round 4 (2026-12-07): fold-all circle below 1740 px, film headroom, balanced view titles ══ */
+/* below 1740 px the labelled pill would reach the text column ((vw-1200)/2, from 1612 px) or the payment panels' own side
+   arrow (column - 70 px, from 1740 px): a 60 px circle at the helper launcher's level,
+   mirrored bottom left; the label is an overlay flyout (hover, keyboard focus, and a short peek on touch), never moving content */
+@media(max-width:1739px){
+  .fold-all{left:26px;bottom:calc(26px + env(safe-area-inset-bottom,0px));width:60px;height:60px;min-height:0;padding:0;gap:0;
+    justify-content:center;border-radius:50%;box-shadow:0 0 0 1px rgba(45,0,17,.14),0 8px 28px rgba(45,0,17,.26)}
+  .fold-all svg{width:26px;height:26px}
+  .fold-all .fa-t{position:absolute;left:calc(100% + 10px);top:50%;display:block;padding:10px 16px;border-radius:999px;
+    background:var(--white);color:var(--bordeaux);box-shadow:0 0 0 1px rgba(45,0,17,.12),0 8px 24px rgba(45,0,17,.2);
+    white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transform:translate(-6px,-50%);
+    transition:opacity .18s var(--ease),transform .18s var(--ease),visibility 0s linear .18s}
+  .fold-all .fa-t>*{display:block}
+  .fold-all[data-state="ud"] .fa-t>.fa-sammen,.fold-all[data-state="sammen"] .fa-t>.fa-ud{display:none}
+  .fold-all:hover .fa-t,.fold-all:focus-visible .fa-t,.fold-all.peek .fa-t{opacity:1;visibility:visible;transform:translate(0,-50%);
+    transition:opacity .18s var(--ease),transform .18s var(--ease),visibility 0s}
+}
+@media(max-width:520px){.fold-all{left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.fold-all .fa-t{transition:none!important}}
+/* films: bottom-aligned (the plinth stays flush on the bottom edge), scaled so the highest pixel of object and backdrop over
+   the whole loop clears the top edge (measured on decoded frames, qa/round4) */
+.door-art--film>.ofilm,.fo-art--film>.ofilm{top:auto;height:84%}
+.vh-art--film>.ofilm{top:auto;height:88%}
+/* view titles: balanced lines (no lone word on the last line); browsers without text-wrap keep the normal wrap. Betalingsmåder
+   (2 lines need a 661 px measure, the head column is 634 px at 1440): the line breaks after the colon */
+.hero-copy h1,.vhead h2,.vtitle,.bc-title h2{text-wrap:balance}
+.vh-clause{display:inline-block;max-width:100%;text-wrap:balance}
+/* below 379 px "Tre måder at betale på:" no longer fits one line at 34 px; the clause then flows inline (3 lines, not 4) */
+@media(max-width:378px){.vh-clause{display:inline}}
+.nobr{white-space:nowrap}
 </style>
 </head>
 <body class="fl-head">
@@ -2100,7 +2130,7 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
 <section id="overblik" class="wrap" data-view="salget" data-step-panel="overblik">
   <div class="reveal">
 <div class="hrow" data-tip-host><h2>Hele forløbet</h2><button class="tip-btn" type="button" aria-expanded="false" aria-controls="tip-overblik" aria-describedby="tip-overblik" aria-label="Læs mere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5"/><path d="M12 8h.01"/></svg></button>
-<div class="tip tip--lede" id="tip-overblik" data-tip><p class="lede">Ét forløb og tre måder at betale på. Du klarer de første trin på din skærm, og kunden betaler altid selv.</p></div></div>
+<div class="tip tip--lede" id="tip-overblik" data-tip><p class="lede">Ét forløb og tre måder at betale på. Du klarer de første trin på din skærm, og kunden betaler <span class="nobr">altid selv.</span></p></div></div>
   </div>
   <div class="card bigflow reveal" style="margin-top:22px">
     <div class="mainflow">
@@ -2285,7 +2315,7 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
 <section id="trin3" class="wrap" data-view="betaling">
   <div class="vhead">
     <div class="reveal vhead-copy">
-<div class="hrow" data-tip-host><h2>Tre måder at betale på: vælg den, der passer kunden</h2><button class="tip-btn" type="button" aria-expanded="false" aria-controls="tip-betaling" aria-describedby="tip-betaling" aria-label="Læs mere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5"/><path d="M12 8h.01"/></svg></button>
+<div class="hrow" data-tip-host><h2>Tre måder at <span class="nobr">betale på:</span> <span class="vh-clause">vælg den, der passer kunden</span></h2><button class="tip-btn" type="button" aria-expanded="false" aria-controls="tip-betaling" aria-describedby="tip-betaling" aria-label="Læs mere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5"/><path d="M12 8h.01"/></svg></button>
 <div class="tip tip--lede" id="tip-betaling" data-tip><p class="lede"><small class="lede-step">Trin 4 af 4: betalingen</small> Kunden kan betale på <b>tre måder</b>. MobilePay er førstevalget. I SnapSure klarer kunden det hele selv. E-mail bruger du kun, hvis intet andet er muligt. Klik på en af dem for at se forløbet trin for trin.</p></div></div>
     </div>
     <figure class="vh-art vh-art--phone" style="--art:var(--bc-img-phone)" aria-hidden="true"></figure>
@@ -4198,7 +4228,7 @@ p.body:last-of-type{margin-bottom:16px}
 <section class="screen" data-s="salget">
 <h2 class="q">Tilbyd Frankly i fire trin</h2>
 <p class="sub">Her tager vi trinene ét ad gangen. Klik dig igennem i dit eget tempo.</p>
-<p class="body">Ét forløb og tre måder at betale på. Du klarer de første trin på din skærm, og kunden betaler altid selv.</p>
+<p class="body">Ét forløb og tre måder at betale på. Du klarer de første trin på din skærm, og kunden betaler <span style="white-space:nowrap">altid selv.</span></p>
 <button class="opt" type="button" data-jump="overblik"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-8"/><path d="M12 14 5.5 7.5"/><path d="M5 12V6.5H10.5"/><path d="m12 14 6.5-6.5"/><path d="M19 12V6.5H13.5"/></svg></span><span class="tx"><b>Hele forløbet</b></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
 <button class="opt" type="button" data-jump="trinene"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="tx"><b>De 4 trin i detaljer</b></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
 <button class="opt" type="button" data-jump="trin0"><span class="ico" aria-hidden="true"><span class="n">1</span></span><span class="tx"><b>Log ind</b><span>Trin 1 af 4</span></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
@@ -4691,6 +4721,22 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)vids.forEac
 const onRm=()=>{if(rm.matches)vids.forEach(stop);else vis.forEach(play)};
 if(rm.addEventListener)rm.addEventListener('change',onRm);else if(rm.addListener)rm.addListener(onRm);
 window.__ofilm={state:()=>vids.map(v=>({k:v.dataset.ofilm,where:v.parentElement.className,src:!!v.getAttribute('src'),paused:v.paused,t:+v.currentTime.toFixed(3),onScreen:vis.has(v)}))};
+})();
+</script>
+<script>
+// round 4 (2026-12-07): the fold-all circle (below 1740 px) shows its label as a flyout for 3 s the first time it appears in a
+// session, and after each tap on touch / phone widths (no hover there). Overlay only: nothing on the page moves.
+(()=>{const b=document.getElementById('foldAll');if(!b||!window.matchMedia)return;
+const circ=matchMedia('(max-width:1739px)'),touch=matchMedia('(hover:none),(max-width:700px)');let tm=0;
+const peek=ms=>{if(!circ.matches||b.hidden||b.classList.contains('tucked'))return;b.classList.add('peek');clearTimeout(tm);
+  tm=setTimeout(()=>b.classList.remove('peek'),ms||3000)};
+b.addEventListener('click',()=>{if(touch.matches)peek()});
+let seen=false;try{seen=sessionStorage.getItem('frankly-fold-all-seen')==='1'}catch(e){}
+const first=()=>{if(seen||!circ.matches||b.hidden)return;seen=true;try{sessionStorage.setItem('frankly-fold-all-seen','1')}catch(e){}
+  setTimeout(()=>peek(),600)};
+if(document.readyState==='complete')first();else addEventListener('load',first,{once:true});
+if(circ.addEventListener)circ.addEventListener('change',first);
+window.__foldAllPeek={peek,state:()=>b.classList.contains('peek')};
 })();
 </script>
 </body>
