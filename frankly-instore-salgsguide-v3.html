@@ -1732,6 +1732,45 @@ html.fh-ready{scroll-padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))
 html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
 @media(max-width:1000px){html.fh-ready .vnav{flex:1 0 100%;max-width:100%}}
 @media print{html.fh-ready{scroll-padding-bottom:0}html.fh-ready .main-col{padding-bottom:0}[data-frankly-helper]{display:none!important}}
+/* ══ round 2 (2026-12-07): longer section names, and one "Fold alt ud" button in the same place on every view ══ */
+/* view tabs: the five names need 1116 px in one bar row; below 1160 px the tabs get their own row, as the tablet bar does */
+@media(min-width:1001px) and (max-width:1160px){
+  .mtop{flex-wrap:wrap;gap:10px 12px;padding-top:9px;padding-bottom:10px}
+  .menu-btn{margin-left:auto}
+  .vnav{order:3;flex:1 0 100%;max-width:100%;margin:0;overflow-x:auto;scrollbar-width:none}
+  .vnav::-webkit-scrollbar{display:none}
+  .stepbody>.col:first-child{top:calc(var(--top-h) + 78px)}
+  .content.full-mode>section[id]{scroll-margin-top:76px}
+}
+/* 701-759 px: the tab row fits whole when each tab gives up 3 px a side (the strip scrolls only on phones) */
+@media(min-width:701px) and (max-width:759px){.vnav a{padding-left:11px;padding-right:11px}}
+/* "Hvor skal du hen?" cards: every name stays on one line clear of the info control; the title steps down the page's own
+   sizes (22 / 19 / 17 / 16 px) where a card is too narrow for "Kundespørgsmål" */
+@media(min-width:1240px){.door-t{font-size:19px}}
+@media(min-width:1181px) and (max-width:1239px){.door-t{font-size:17px}}
+@media(min-width:760px) and (max-width:829px){.door-t{font-size:19px}}
+@media(min-width:712px) and (max-width:759px){.door-t{font-size:17px}}
+@media(min-width:701px) and (max-width:711px){.door-t{font-size:16px}}
+@media(max-width:387px){.door-t{font-size:17px}}
+@media(max-width:367px){.door-t{font-size:16px}.door-link{grid-template-columns:80px 1fr!important}.door-art{width:80px}}
+/* fold-all: one pill, bottom left on every view at every width, level with the helper launcher bottom right; the Menu
+   button's look (white pill, 14 px semibold, 17 px icon); both labels share one grid cell, so the pill keeps the width of
+   the longer label and never moves or resizes when the label changes */
+.fold-all{position:fixed;left:26px;bottom:calc(34px + env(safe-area-inset-bottom,0px));z-index:84;display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;margin:0;padding:0 18px 0 15px;border:0;border-radius:999px;background:var(--white);color:var(--bordeaux);
+  font-family:var(--font-sans);font-weight:600;font-size:14px;line-height:1.2;cursor:pointer;box-shadow:var(--shadow-lift),var(--shadow-soft);
+  transition:background-color .2s var(--ease),opacity .2s var(--ease),visibility 0s}
+.fold-all[hidden]{display:none}
+.fold-all:hover,.fold-all[aria-expanded="true"]{background:var(--calm-pink)}
+.fold-all:focus-visible{outline:2px solid var(--bordeaux);outline-offset:2px;box-shadow:0 0 0 6px #FFF6FA,var(--shadow-soft)}
+.fold-all .fa-ic,.fold-all .fa-t{display:grid;justify-items:start;text-align:left}
+.fold-all .fa-ic>*,.fold-all .fa-t>*{grid-area:1/1;white-space:nowrap}
+.fold-all svg{width:17px;height:17px}
+.fold-all[data-state="ud"] .fa-sammen,.fold-all[data-state="sammen"] .fa-ud{visibility:hidden}
+.fold-all.tucked{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s var(--ease),visibility 0s linear .2s}
+@media(max-width:520px){.fold-all{left:16px;bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.fold-all,.fold-all.tucked{transition:none}}
+@media print{.fold-all{display:none!important}}
 </style>
 </head>
 <body class="fl-head">
@@ -1752,10 +1791,11 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
 <header class="mtop">
   <a class="logo" href="#start"><svg class="fl-mark" viewBox="0 0 147.16 36.63" aria-hidden="true" focusable="false"><use href="#frankly-logo"/></svg><span class="sr-only">Frankly<span class="tm" style="font-size:9px;vertical-align:super">™</span></span> <span class="logo-sub">Instore guide</span></a>
   <nav class="vnav" aria-label="Guidens dele" data-v2-micro>
-    <a href="#start" data-view-link="forside">Forside</a><a href="#trinene" data-view-link="salget">Salget</a><a href="#trin3" data-view-link="betaling">Betaling</a><a href="#fakta" data-view-link="fakta">Fakta</a><a href="#samtale" data-view-link="samtale">Samtalen</a><a href="#battlecards" data-view-link="traening">Træning</a>
+    <a href="#start" data-view-link="forside">Forside</a><a href="#trinene" data-view-link="salget">Oprettelse</a><a href="#trin3" data-view-link="betaling">Betalingsmåder</a><a href="#fakta" data-view-link="fakta">Forsikringsinfo</a><a href="#samtale" data-view-link="samtale">Kundespørgsmål</a><a href="#battlecards" data-view-link="traening">Salgshjælp</a>
   </nav>
   <button class="menu-btn" id="menuBtn" aria-label="Åbn menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg> Menu</button>
 </header>
+<button class="fold-all" id="foldAll" type="button" aria-expanded="false" aria-controls="content" aria-label="Fold alle afsnit på siden ud" data-state="ud"><span class="fa-ic" aria-hidden="true"><svg class="fa-ud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg class="fa-sammen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg></span><span class="fa-t" aria-hidden="true"><span class="fa-ud">Fold alt ud</span><span class="fa-sammen">Fold alt sammen</span></span></button>
 <div class="sb-scrim" id="sbScrim"></div>
 <aside class="sidebar" id="sidebar">
   <a class="sb-logo" href="#start">Frankly<span class="tm">™</span></a>
@@ -1768,9 +1808,9 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
     <li><a href="#enheder"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/></svg></span>Enheder</a></li>
     <li><a href="#tal"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="M16 3l-2 18"/></svg></span>Nøgletal</a></li>
     <li><a href="#daekning"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg></span>Dækning</a></li>
-    <li><a href="#samtale"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Samtalen</a></li>
+    <li><a href="#samtale"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Kundespørgsmål</a></li>
   </ul>
-  <div class="sb-group">Salget</div>
+  <div class="sb-group">Oprettelse</div>
   <ul class="sb-nav">
     <li><a href="#overblik"><span class="sb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6a3 3 0 0 0 3-3V9"/></svg></span>Hele forløbet</a></li>
     <li class="sb-parent" id="trinParent">
@@ -1867,16 +1907,16 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
   </div>
   <h2 class="doors-h" data-v2-micro>Hvor skal du hen?</h2>
 <nav class="doors" aria-label="Vælg en del af guiden">
-<div class="door" data-tip-host data-tip-hover="tip-door-salget"><a class="door-link" href="#trinene"><span class="door-art" style="--art:var(--bc-img-laptop)"></span><span class="door-t" data-v2-micro>Salget</span><span class="door-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><button class="tip-btn door-i" type="button" aria-expanded="false" aria-controls="tip-door-salget" aria-describedby="tip-door-salget" aria-label="Hvad finder jeg her"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5"/><path d="M12 8h.01"/></svg></button><div class="tip tip--door" id="tip-door-salget" data-tip data-v2-micro>Hvad du gør på skærmen, trin for trin</div></div>
-<div class="door" data-tip-host data-tip-hover="tip-door-betaling"><a class="door-link" href="#trin3"><span class="door-art door-art--phone" style="--art:var(--bc-img-phone)"></span><span class="door-t" data-v2-micro>Betaling</span><span class="door-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><button class="tip-btn door-i" type="button" aria-expanded="false" aria-controls="tip-door-betaling" aria-describedby="tip-door-betaling" aria-label="Hvad finder jeg her"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5"/><path d="M12 8h.01"/></svg></button><div class="tip tip--door" id="tip-door-betaling" data-tip><p class="tip-h">Trin 4 · tre måder at betale på</p>
+<div class="door" data-tip-host data-tip-hover="tip-door-salget"><a class="door-link" href="#trinene"><span class="door-art" style="--art:var(--bc-img-laptop)"></span><span class="door-t" data-v2-micro>Oprettelse</span><span class="door-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><button class="tip-btn door-i" type="button" aria-expanded="false" aria-controls="tip-door-salget" aria-describedby="tip-door-salget" aria-label="Hvad finder jeg her"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5"/><path d="M12 8h.01"/></svg></button><div class="tip tip--door" id="tip-door-salget" data-tip data-v2-micro>Hvad du gør på skærmen, trin for trin</div></div>
+<div class="door" data-tip-host data-tip-hover="tip-door-betaling"><a class="door-link" href="#trin3"><span class="door-art door-art--phone" style="--art:var(--bc-img-phone)"></span><span class="door-t" data-v2-micro>Betalingsmåder</span><span class="door-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><button class="tip-btn door-i" type="button" aria-expanded="false" aria-controls="tip-door-betaling" aria-describedby="tip-door-betaling" aria-label="Hvad finder jeg her"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5"/><path d="M12 8h.01"/></svg></button><div class="tip tip--door" id="tip-door-betaling" data-tip><p class="tip-h">Trin 4 · tre måder at betale på</p>
     <div class="paytiles">
       <div class="paytile"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></div><b>MobilePay</b><small>på kundens telefon</small></div>
       <div class="paytile"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg></div><b>SnapSure</b><small>kunden klarer det selv</small></div>
       <div class="paytile"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><b>E-mail</b><small>kun hvis intet andet er muligt</small><span class="flowtag wt" style="margin:10px 0 0">Anbefales ikke</span></div>
     </div></div></div>
-<div class="door" data-tip-host data-tip-hover="tip-door-fakta"><a class="door-link" href="#fakta"><span class="door-art" style="--art:var(--bc-img-loop)"></span><span class="door-t" data-v2-micro>Fakta</span><span class="door-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><button class="tip-btn door-i" type="button" aria-expanded="false" aria-controls="tip-door-fakta" aria-describedby="tip-door-fakta" aria-label="Hvad finder jeg her"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5"/><path d="M12 8h.01"/></svg></button><div class="tip tip--door" id="tip-door-fakta" data-tip data-v2-micro>Pris, selvrisiko og hvad der er dækket</div></div>
-<div class="door" data-tip-host data-tip-hover="tip-door-samtale"><a class="door-link" href="#samtale"><span class="door-art" style="--art:var(--bc-img-headphones)"></span><span class="door-t" data-v2-micro>Samtalen</span><span class="door-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><button class="tip-btn door-i" type="button" aria-expanded="false" aria-controls="tip-door-samtale" aria-describedby="tip-door-samtale" aria-label="Hvad finder jeg her"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5"/><path d="M12 8h.01"/></svg></button><div class="tip tip--door" id="tip-door-samtale" data-tip data-v2-micro>Sådan tager du snakken med kunden</div></div>
-<div class="door" data-tip-host data-tip-hover="tip-door-traening"><a class="door-link" href="#battlecards"><span class="door-art door-art--cards" style="--art:var(--bc-img-laptop)"><span class="bc-back"><svg class="bc-mk"><use href="#bc-mark"/></svg></span><span class="bc-back bc-back--trump"><svg class="bc-mk"><use href="#bc-mark"/></svg></span><span class="bc-back bc-back--ans"><svg class="bc-mk"><use href="#bc-mark"/></svg></span></span><span class="door-t" data-v2-micro>Træning</span><span class="door-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><button class="tip-btn door-i" type="button" aria-expanded="false" aria-controls="tip-door-traening" aria-describedby="tip-door-traening" aria-label="Hvad finder jeg her"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5"/><path d="M12 8h.01"/></svg></button><div class="tip tip--door" id="tip-door-traening" data-tip data-v2-micro>Battle Cards og quiz</div></div>
+<div class="door" data-tip-host data-tip-hover="tip-door-fakta"><a class="door-link" href="#fakta"><span class="door-art" style="--art:var(--bc-img-loop)"></span><span class="door-t" data-v2-micro>Forsikringsinfo</span><span class="door-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><button class="tip-btn door-i" type="button" aria-expanded="false" aria-controls="tip-door-fakta" aria-describedby="tip-door-fakta" aria-label="Hvad finder jeg her"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5"/><path d="M12 8h.01"/></svg></button><div class="tip tip--door" id="tip-door-fakta" data-tip data-v2-micro>Pris, selvrisiko og hvad der er dækket</div></div>
+<div class="door" data-tip-host data-tip-hover="tip-door-samtale"><a class="door-link" href="#samtale"><span class="door-art" style="--art:var(--bc-img-headphones)"></span><span class="door-t" data-v2-micro>Kundespørgsmål</span><span class="door-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><button class="tip-btn door-i" type="button" aria-expanded="false" aria-controls="tip-door-samtale" aria-describedby="tip-door-samtale" aria-label="Hvad finder jeg her"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5"/><path d="M12 8h.01"/></svg></button><div class="tip tip--door" id="tip-door-samtale" data-tip data-v2-micro>Sådan tager du snakken med kunden</div></div>
+<div class="door" data-tip-host data-tip-hover="tip-door-traening"><a class="door-link" href="#battlecards"><span class="door-art door-art--cards" style="--art:var(--bc-img-laptop)"><span class="bc-back"><svg class="bc-mk"><use href="#bc-mark"/></svg></span><span class="bc-back bc-back--trump"><svg class="bc-mk"><use href="#bc-mark"/></svg></span><span class="bc-back bc-back--ans"><svg class="bc-mk"><use href="#bc-mark"/></svg></span></span><span class="door-t" data-v2-micro>Salgshjælp</span><span class="door-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><button class="tip-btn door-i" type="button" aria-expanded="false" aria-controls="tip-door-traening" aria-describedby="tip-door-traening" aria-label="Hvad finder jeg her"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5"/><path d="M12 8h.01"/></svg></button><div class="tip tip--door" id="tip-door-traening" data-tip data-v2-micro>Battle Cards og quiz</div></div>
 </nav>
   <div class="jumpwrap reveal">
     <div class="jt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>Scroll ned: det finder du i guiden</div>
@@ -3735,8 +3775,12 @@ function vnavStart(nav,a){
   nav.style.setProperty('--tail','0px');
   if(nav.scrollWidth<=nav.clientWidth+1){nav.scrollLeft=0;edgeFade(nav);return}
   const pad=parseFloat(getComputedStyle(nav).paddingLeft)||0,fade=8,org=nav.getBoundingClientRect().left-nav.scrollLeft,st=el=>el.getBoundingClientRect().left-org;
-  const aEnd=st(a)+a.offsetWidth;let target=st(a)-pad;
-  for(const p of nav.querySelectorAll(':scope>a')){const s=st(p)-pad;if(aEnd-s<=nav.clientWidth-fade){target=Math.max(0,s);break}}
+  // round 2 (2026-12-07): on a phone the fb3 chevrons cover 44 px at either end and hide the tabs under them, so the active tab
+  // must sit clear of them; the strip starts so that a whole tab begins just right of the left chevron
+  const ch=window.matchMedia('(max-width:700px)').matches?44:0,cw=nav.clientWidth,max0=nav.scrollWidth-cw;
+  const aS=st(a),aEnd=aS+a.offsetWidth;let target=Math.max(0,aS-pad-ch);
+  for(const p of nav.querySelectorAll(':scope>a')){const o=st(p)-pad;const s=Math.max(0,o>2?o-ch:o);const lz=s>2?ch:0,rz=s<max0-2?Math.max(ch,fade):fade;
+    if(aS-s>=lz&&aEnd-s<=cw-rz){target=s;break}}
   const max=nav.scrollWidth-nav.clientWidth;
   if(target>max)nav.style.setProperty('--tail',Math.ceil(target-max)+'px');
   nav.scrollLeft=target;edgeFade(nav)}
@@ -3854,6 +3898,59 @@ else{fromLocation();const o=qs.get('open');if(o){const f=document.getElementById
 
 </script>
 
+<script>
+// round 2 (2026-12-07): "Fold alt ud" / "Fold alt sammen". Scope: every fold of the view on screen ([data-fo] fold-outs and the
+// coverage cards' explanations, the set allFoldouts() uses), including those in step panels and payment tabs of that view that
+// are not shown right now; in full mode, every fold on the page. Not folds: the Menu drawer, the helper, floating tips, films,
+// the lightbox, the quiz, the Samtalen stepper, the sort game and the Battle Cards. The label follows the real state: all
+// open -> "Fold alt sammen", otherwise "Fold alt ud", re-read after every fold change, view change and full-mode change.
+(()=>{
+const btn=document.getElementById('foldAll');const content=document.getElementById('content');if(!btn||!content||typeof foSet!=='function')return;
+const bar=document.querySelector('.mtop');
+const LABEL={ud:'Fold alle afsnit på siden ud',sammen:'Fold alle afsnit på siden sammen'};
+function scope(){const roots=content.classList.contains('full-mode')?[content]:[...content.querySelectorAll(':scope>[data-view].pg-show')];
+  const fos=[],covs=[];roots.forEach(r=>{r.querySelectorAll('[data-fo]').forEach(f=>{if(foParts(f).b)fos.push(f)});r.querySelectorAll('.covcard').forEach(c=>{if(c.querySelector('.cov-more'))covs.push(c)})});
+  return {fos,covs}}
+function sync(){const {fos,covs}=scope();const n=fos.length+covs.length;btn.hidden=!n;
+  const all=n>0&&fos.every(f=>f.classList.contains('open'))&&covs.every(c=>c.classList.contains('show-p'));const k=all?'sammen':'ud';
+  if(btn.dataset.state!==k){btn.dataset.state=k;btn.setAttribute('aria-expanded',String(all));btn.setAttribute('aria-label',LABEL[k])}}
+// keep the reader's place: the element under the top bar stays where it is; when the reader is inside a fold that closes, that
+// fold's own header comes to the top instead, so "Fold alt sammen" never leaves the page somewhere else (or on the footer)
+let hold=null;const INPUT=['wheel','touchstart','pointerdown','keydown'];
+function endHold(){if(!hold)return;cancelAnimationFrame(hold.raf);INPUT.forEach(t=>window.removeEventListener(t,endHold,true));
+  document.documentElement.style.removeProperty('overflow-anchor');hold=null}
+function anchorFor(open,fos,covs){const top=bar?bar.getBoundingClientRect().bottom:0;const x=Math.round(document.documentElement.clientWidth/2);
+  if(!open){const y=top+12;// the reader is inside an open fold (also one in a column beside the probe point): hold that fold's header
+    for(const f of fos){if(!f.classList.contains('open'))continue;const {b,p}=foParts(f);const hb=b.getBoundingClientRect(),pb=p.getBoundingClientRect();
+      if(hb.height&&hb.top<y&&Math.max(hb.bottom,pb.bottom)>y)return {a:b,want:Math.max(hb.top,top+16)}}
+    for(const c of covs){if(!c.classList.contains('show-p'))continue;const r=c.getBoundingClientRect();if(r.top<y&&r.bottom>y)return {a:c,want:Math.max(r.top,top+16)}}}
+  let el=null;for(const dy of [12,48,96,160,240]){const e=document.elementFromPoint(x,top+dy);if(e&&content.contains(e)&&e.getBoundingClientRect().height<innerHeight){el=e;break}}
+  if(!el)return null;
+  const fo=el.closest('[data-fo]'),cov=el.closest('.covcard');let a=el,pin=false;
+  if(!open&&fo&&fo.classList.contains('open')&&!el.closest('.fo-h')){a=foParts(fo).b;pin=true}
+  else if(!open&&cov&&cov.classList.contains('show-p')){a=cov;pin=true}
+  const t=a.getBoundingClientRect().top;return {a,want:pin?Math.max(t,top+16):t}}
+function startHold(an){endHold();document.documentElement.style.setProperty('overflow-anchor','none');
+  hold={a:an.a,want:an.want,until:performance.now()+700,raf:0};INPUT.forEach(t=>window.addEventListener(t,endHold,{capture:true,passive:true}));
+  const tick=()=>{if(!hold)return;const r=hold.a.getBoundingClientRect();if(!r.height&&!r.width){endHold();return}
+    const d=r.top-hold.want;if(Math.abs(d)>=1)window.scrollBy({top:d,behavior:'instant'});
+    if(performance.now()>hold.until){endHold();return}hold.raf=requestAnimationFrame(tick)};tick()}
+btn.addEventListener('click',()=>{const {fos,covs}=scope();if(!fos.length&&!covs.length)return;const open=btn.dataset.state!=='sammen';
+  const an=anchorFor(open,fos,covs);
+  fos.forEach(f=>{if(f.classList.contains('open')!==open)foSet(f,open)});
+  covs.forEach(c=>{if(c.classList.contains('show-p')!==open)covSet(c,open)});
+  if(an)startHold(an);sync()});
+// like the helper launcher: an open guide tip that lies under the button hides it until the tip closes or scrolls clear
+function tuck(){const B=btn.getBoundingClientRect();let hit=false;
+  if(B.width)document.querySelectorAll('[data-tip].is-open').forEach(t=>{const r=t.getBoundingClientRect();if(r.width&&r.left<B.right&&r.right>B.left&&r.top<B.bottom&&r.bottom>B.top)hit=true});
+  btn.classList.toggle('tucked',hit);if(hit&&document.activeElement===btn)btn.blur()}
+let q=false;const queue=()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;sync();tuck()})};
+new MutationObserver(queue).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-expanded','data-view']});
+window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue);
+window.__foldAll={state:()=>btn.dataset.state,scope:()=>{const s=scope();return {fos:s.fos.map(f=>f.id),covs:s.covs.length}}};
+sync();
+})();
+</script>
 <script>
 // Frankly hjælper (helper round 2026-12-03): the website support widget's shell and behaviour, filled with this guide's own copy.
 // Runs entirely in the page: no network requests, no free-text input (the reference widget has none either).
@@ -4073,11 +4170,11 @@ p.body:last-of-type{margin-bottom:16px}
 <div class="pbody" id="pbody">
 <section class="screen on" data-s="menu">
 <h2 class="q">Hvad kan vi hjælpe med?</h2>
-<button class="opt" type="button" data-go="salget"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21.5 7H6"/></svg></span><span class="tx"><b>Salget</b><span>Hvad du gør på skærmen, trin for trin</span></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
-<button class="opt" type="button" data-go="betaling"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg></span><span class="tx"><b>Betaling</b><span>Trin 4 · tre måder at betale på</span></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
-<button class="opt" type="button" data-go="fakta"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span><span class="tx"><b>Fakta</b><span>Pris, selvrisiko og hvad der er dækket</span></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
-<button class="opt" type="button" data-go="samtale"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="tx"><b>Samtalen</b><span>Sådan tager du snakken med kunden</span></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
-<button class="opt" type="button" data-go="traening"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="tx"><b>Træning</b><span>Battle Cards og quiz</span></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
+<button class="opt" type="button" data-go="salget"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21.5 7H6"/></svg></span><span class="tx"><b>Oprettelse</b><span>Hvad du gør på skærmen, trin for trin</span></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
+<button class="opt" type="button" data-go="betaling"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg></span><span class="tx"><b>Betalingsmåder</b><span>Trin 4 · tre måder at betale på</span></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
+<button class="opt" type="button" data-go="fakta"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span><span class="tx"><b>Forsikringsinfo</b><span>Pris, selvrisiko og hvad der er dækket</span></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
+<button class="opt" type="button" data-go="samtale"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="tx"><b>Kundespørgsmål</b><span>Sådan tager du snakken med kunden</span></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
+<button class="opt" type="button" data-go="traening"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="tx"><b>Salgshjælp</b><span>Battle Cards og quiz</span></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
 <button class="opt" type="button" data-go="om"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="tx"><b>Kort om Frankly</b><span>Dækning på få sekunder</span></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button>
 <div class="human flow"><button class="ftitle" type="button" data-jump="start"><b>Overblik over hele salget</b><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span></button><ol class="fsteps"><li><button class="fstep" type="button" data-jump="trin0"><span class="fn" aria-hidden="true">1</span><span class="fl">Log ind</span><span class="chip du">Sælger</span></button></li><li><button class="fstep" type="button" data-jump="trin1"><span class="fn" aria-hidden="true">2</span><span class="fl">Tilføj produkter</span><span class="chip du">Sælger</span></button></li><li><button class="fstep" type="button" data-jump="trin2"><span class="fn" aria-hidden="true">3</span><span class="fl">Bekræft og vælg betaling</span><span class="chip du">Sælger</span></button></li><li><button class="fstep" type="button" data-jump="trin3"><span class="fn" aria-hidden="true">4</span><span class="fl">Kunden betaler ✓</span><span class="chip kunde">Kunden</span></button></li></ol></div>
 </section>
@@ -4148,7 +4245,7 @@ p.body:last-of-type{margin-bottom:16px}
   var $  = function (s) { return root.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
   var panel = $("#panel"), launcher = $("#launcher"), pbody = $("#pbody"), backBtn = $("#back"), htitle = $("#htitle");
-  var TITLES = {"menu": "Frankly-hjælper", "salget": "Salget", "betaling": "Betaling", "fakta": "Fakta", "samtale": "Samtalen", "traening": "Træning", "om": "Kort om Frankly"};
+  var TITLES = {"menu": "Frankly-hjælper", "salget": "Oprettelse", "betaling": "Betalingsmåder", "fakta": "Forsikringsinfo", "samtale": "Kundespørgsmål", "traening": "Salgshjælp", "om": "Kort om Frankly"};
   var stack = ["menu"];
   panel.inert = true;
 
