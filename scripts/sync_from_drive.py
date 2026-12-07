@@ -204,6 +204,13 @@ def build_manifest(root=pathlib.Path(".")):
         for src in sorted(design_ref_dir.iterdir()):
             if src.is_file():
                 manifest[src.relative_to(root).as_posix()] = src
+    # Instore sales guide v3 media (run 20261207-instore-salgsguide-v3, round 3): the object
+    # films, their posters and the 1080p explainer, served next to the page instead of inline.
+    guide_dir = root / "assets" / "instore-guide"
+    if guide_dir.exists():
+        for src in sorted(guide_dir.iterdir()):
+            if src.is_file():
+                manifest[src.relative_to(root).as_posix()] = src
     # Partner logos — the support widget's signup screen names the shops that sell
     # Frankly, and the widget loads them by absolute URL so they also resolve when
     # it is embedded on a partner's own site.
@@ -393,6 +400,13 @@ def main():
     design_ref_dir = pathlib.Path("assets/design-reference")
     if design_ref_dir.exists():
         for src in sorted(design_ref_dir.iterdir()):
+            if src.is_file():
+                copy_file(src, SITE_DIR / src)
+
+    # Instore sales guide v3 media — films, posters, 1080p explainer (see build_manifest).
+    guide_dir = pathlib.Path("assets/instore-guide")
+    if guide_dir.exists():
+        for src in sorted(guide_dir.iterdir()):
             if src.is_file():
                 copy_file(src, SITE_DIR / src)
 
