@@ -27,6 +27,7 @@ Disallow: /frankly-quiz.html
 Disallow: /frankly-instore-onepager.html
 Disallow: /frankly-instore-salgsguide.html
 Disallow: /frankly-instore-salgsguide-v2.html
+Disallow: /frankly-instore-salgsguide-v2-native-preview.html
 Disallow: /frankly-attach-rate.html
 Disallow: /glass-lab.html
 Disallow: /glass-surface.html

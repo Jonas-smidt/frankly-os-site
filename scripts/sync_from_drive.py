@@ -44,6 +44,10 @@ UPLOADABLE_HTML = (
     # v2 (Jonas 2026-12-02 "ligge v2 op i frankly lab"): progressive-disclosure
     # version beside the current guide, for feedback; robots-Disallowed like v1.
     pathlib.Path("frankly-instore-salgsguide-v2.html"),
+    # Danish-native test copy of v2 (Jonas 2026-12-07 "Ja, byg preview"; run
+    # 20261207-danish-native-instore-preview): read-in-context preview, noindex meta +
+    # robots-Disallowed, no links from other pages, no shelf card.
+    pathlib.Path("frankly-instore-salgsguide-v2-native-preview.html"),
     pathlib.Path("frankly-attach-rate.html"),
     pathlib.Path("glass-lab.html"),
     pathlib.Path("glass-surface.html"),
