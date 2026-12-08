@@ -261,7 +261,8 @@ def build_manifest(root=pathlib.Path(".")):
     # GreenMind In-Store prototype (Mickey's build, Lab 2026-12-08) — same directory-page
     # shape as effekt-lab/marketing: main() rglob-copies the whole instore/ tree (HTML gated,
     # images/fonts verbatim), so the manifest must too. KEEP IN LOCKSTEP with main().
-    # slack-link.js is deliberately NOT in the tree (Slack link held back).
+    # slack-link.js (Slack workflow link -> #partners) is in the tree: Jonas approved it in chat
+    # 2026-12-08 knowing the repo is public (backlog card instore-slack-webhook-public-20261208).
     instore_dir = root / "instore"
     if instore_dir.exists():
         for src in sorted(instore_dir.rglob("*")):
