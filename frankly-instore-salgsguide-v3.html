@@ -1810,23 +1810,24 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
 body[data-gv="betaling"] .help-btn,body[data-gv="samtale"] .help-btn{background:var(--white);color:var(--bordeaux);box-shadow:var(--shadow-lift)}
 body[data-gv="betaling"] .help-btn:focus-visible,body[data-gv="samtale"] .help-btn:focus-visible,
 body[data-gv="betaling"] .fold-all:focus-visible,body[data-gv="samtale"] .fold-all:focus-visible{outline-color:#FFF6FA}
-/* one bar row (>= 1272 px): logo | tabs | fold-all ? Menu; tighter tab pills and a 1224 px row make room for the label */
-@media(min-width:1272px){
-  .mtop{gap:16px;padding-left:max(24px,calc((100vw - 1224px)/2));padding-right:max(24px,calc((100vw - 1224px)/2))}
+/* one bar row (>= 1248 px): logo | tabs | fold-all ? Menu; tighter tab pills (round 7: 10 px a side, 14 px gap) fit the
+   1200 px text column, so the logo lines up with it */
+@media(min-width:1248px){
+  .mtop{gap:14px;padding-left:max(24px,calc((100vw - 1200px)/2));padding-right:max(24px,calc((100vw - 1200px)/2))}
   .vnav{gap:2px}
-  .vnav a{padding-left:12px;padding-right:12px}
+  .vnav a{padding-left:10px;padding-right:10px}
   .fold-all,.help-btn{margin-right:-8px}
 }
-/* 1161-1271 px: the two-row bar (round 2: 1001-1160) */
-@media(min-width:1161px) and (max-width:1271px){
+/* 1161-1247 px: the two-row bar (round 2: 1001-1160) */
+@media(min-width:1161px) and (max-width:1247px){
   .mtop{flex-wrap:wrap;gap:10px 12px;padding-top:9px;padding-bottom:10px}
   .vnav{order:3;flex:1 0 100%;max-width:100%;margin:0;overflow-x:auto;scrollbar-width:none}
   .vnav::-webkit-scrollbar{display:none}
   .stepbody>.col:first-child{top:calc(var(--top-h) + 78px)}
   .content.full-mode>section[id]{scroll-margin-top:76px}
 }
-/* 701-1271 px, two rows: logo ... fold-all ? Menu */
-@media(min-width:701px) and (max-width:1271px){
+/* 701-1247 px, two rows: logo ... fold-all ? Menu */
+@media(min-width:701px) and (max-width:1247px){
   .mtop>.fold-all{margin-left:auto}
   .mtop>.menu-btn{margin-left:0}
   .fold-all,.help-btn{margin-right:-4px}
@@ -1854,12 +1855,40 @@ body[data-gv="betaling"] .fold-all:focus-visible,body[data-gv="samtale"] .fold-a
 @media(prefers-reduced-motion:reduce){.fold-all,.help-btn{transition:none!important}}
 /* "+" tiles opened by "Fold alt ud": the stat tile's detail shows in place (the flow card's is-open rule already does) */
 .fb-trig.fa-open>.fb-plus{transform:rotate(45deg)}
-/* flow cards at 701-1000 px: "Bekræft og vælg betaling" takes two lines; the row keeps its one-line height */
+/* flow cards at 701-1000 px (round 7): a 2 x 2 grid inside the panel (1 -> 2 / 3 -> 4), no scroll strip; the 2 -> 3 arrow
+   is dropped, the numbers carry the order */
 @media(min-width:701px) and (max-width:1000px){
-  .bigflow .flownode{padding-top:10.85px;padding-bottom:10.85px}  /* measured: 116.5 px, the round-4 one-line row */
-  .bigflow .flownode .fnum{margin-bottom:6px}
-  .bigflow .flownode>b{line-height:1.2;text-wrap:balance}
+  .bigflow{overflow-x:visible}
+  .bigflow .mainflow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);row-gap:16px;min-width:0;align-items:stretch}
+  .bigflow .mainflow>.flowarrow:nth-child(4){display:none}
 }
+/* ══ round 7 (2026-12-08): no accidental crops, steady flow cards ══ */
+/* step tabs on phones: the chips wrap onto lines, whole (no scroll strip whose fade cuts a chip) */
+@media(max-width:700px){
+  .stepper{flex-wrap:wrap;overflow-x:visible;margin-left:0;margin-right:0;padding:2px 0 8px;-webkit-mask-image:none!important;mask-image:none!important}
+}
+/* coverage cards with their explanations open: the two tile columns share the card, never wider than it */
+@media(min-width:901px){
+  .covcard .covtiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .covcard .ctile p{overflow-wrap:break-word}
+}
+/* flow cards: opening a card's detail (by hand or by "Fold alt ud") no longer lifts it, so the title holds its place;
+   the detail line is centred under the centred title */
+.bigflow .flownode.tip-on{transform:none}
+.bigflow .flownode .tip.is-open{text-align:center}
+/* "Sprog der virker" sort cards at 701-1000 px: the two buttons took 217 px of a 332-358 px card, squeezing the quote to a
+   65-91 px column where "indboforsikring." ran over "Sig det" (found by the round-7 spill sweep); the phone order (quote,
+   then the buttons, then the verdict) now runs up to 1000 px */
+@media(min-width:701px) and (max-width:1000px){
+  .content:not(.full-mode) .covgrid.sort li.so{grid-template-columns:minmax(0,1fr);grid-template-areas:"q" "c" "v"}
+  .covgrid.sort .so-ctl{margin-top:12px}
+}
+/* "Begrænsninger: tal, du skal huske" (Jonas 2026-12-08): every tile shows its subtext at rest; nothing to open, so no hover
+   ring, no pointer, no "+"; the group keeps one height per width, sized by fb5 to the tallest tile (now: the longest subtext) */
+.statgrid .stat{cursor:default}
+.statgrid .stat:hover{box-shadow:var(--shadow-lift)}
+.statgrid .stat>.st-note{display:block;margin:12px 0 0;font-size:14.5px;line-height:1.5;color:var(--grey-1);overflow-wrap:anywhere}
+@media(max-width:700px){.statgrid .stat>.st-note{font-size:13.5px}}
 </style>
 </head>
 <body class="fl-head">
@@ -2089,7 +2118,7 @@ body[data-gv="betaling"] .fold-all:focus-visible,body[data-gv="samtale"] .fold-a
   <div class="reveal limits">
     <h3 class="limits-h">Begrænsninger: tal, du skal huske</h3>
   <div class="statgrid">
-    <div class="stat reveal"><b>18 år</b><span>Kunden skal være mindst 18 år for at tegne Frankly</span></div><div class="stat reveal"><b>30 dage</b><span>Kunden skal tegne Frankly senest 30 dage efter købs- eller reparationsdatoen, medmindre GreenMind efterser enheden</span></div><div class="stat reveal"><b>2 pr. år</b><span>Maks. krav for udstyr</span></div><div class="stat reveal"><b>60 dage</b><span>Brug i udlandet pr. 12 mdr.: skader repareres i Danmark</span></div><div class="stat reveal"><b>14 dage</b><span>Fortrydelsesret. Kunden fortryder ved at skrive til shopper@franklyinsure.com</span></div><div class="stat reveal"><b>Købt i DK</b><span>Kunden skal eje udstyret, og det må ikke være købt på auktion</span></div><div class="stat reveal"><b>Selvrisiko først</b><span>Kunden betaler hele selvrisikoen før reparationen og får den ikke tilbage</span></div><div class="stat reveal"><b>Maks. værdi</b><span>Må ikke overstige værdien i policeoversigten</span></div>
+    <div class="stat reveal"><b>18 år</b><span>Kunden skal være mindst 18 år for at tegne Frankly</span></div><div class="stat reveal"><b>30 dage</b><span>Kunden skal tegne Frankly senest 30 dage efter købs- eller reparationsdatoen, medmindre GreenMind efterser enheden</span></div><div class="stat reveal"><b>2 pr. år</b><span>Maks. krav for udstyr</span></div><div class="stat reveal"><b>60 dage</b><span>Brug i udlandet pr. 12 mdr.: skader repareres i Danmark</span></div><div class="stat reveal"><b>14 dage</b><span>Fortrydelsesret. Kunden fortryder ved at skrive til shopper@<wbr>franklyinsure.com</span></div><div class="stat reveal"><b>Købt i DK</b><span>Kunden skal eje udstyret, og det må ikke være købt på auktion</span></div><div class="stat reveal"><b>Selvrisiko først</b><span>Kunden betaler hele selvrisikoen før reparationen og får den ikke tilbage</span></div><div class="stat reveal"><b>Maks. værdi</b><span>Må ikke overstige værdien i policeoversigten</span></div>
   </div>
   </div>
   <div class="note info reveal" style="margin-top:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span><b>Henvis altid kunden til de fulde vilkår og forsikringsbetingelser.</b> Appen minder også om det på produktsiden. Oversigten her er et internt opslag for sælgere og erstatter ikke policedokumenterne.</span></div>
@@ -4255,8 +4284,9 @@ p.body:last-of-type{margin-bottom:16px}
 }
 /* round 6 (2026-12-08): the launcher lives in the page's top bar (#helpBtn); the panel opens under the bar */
 .launcher{display:none!important}
-.panel{top:var(--fh-top,80px); bottom:auto; max-height:calc(100vh - var(--fh-top,80px) - 16px)}
-@media(max-width:520px){ .panel{top:var(--fh-top,80px); bottom:auto; height:calc(100vh - var(--fh-top,80px) - 8px - env(safe-area-inset-bottom, 0px))} }
+.panel{top:var(--fh-top,80px); bottom:auto; right:var(--fh-right,26px); max-height:calc(100vh - var(--fh-top,80px) - 16px)}
+@media(max-width:520px){ .panel{top:var(--fh-top,80px); bottom:auto; left:0; right:0; width:auto; max-width:none; max-height:none; border-radius:0 0 20px 20px;
+  height:calc(100vh - var(--fh-top,80px) - env(safe-area-inset-bottom, 0px))} }
 `;
   var shell = document.createElement("div");
   shell.className = "fw";
@@ -4528,8 +4558,7 @@ document.querySelectorAll('.covcard .ctile').forEach(t=>{const p=t.querySelector
 const STIC=['<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>','<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>','<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>','<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>','<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/>','<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>','<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>','<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>'];
 document.querySelectorAll('.statgrid .stat').forEach((s,i)=>{const sp=s.querySelector(':scope>span');const b=s.querySelector(':scope>b');if(!sp)return;
   const ic=document.createElement('span');ic.className='st-ic';ic.setAttribute('aria-hidden','true');ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">'+(STIC[i]||STIC[0])+'</svg>';s.insertBefore(ic,s.firstChild);
-  const pl=document.createElement('span');pl.className='st-plus';pl.setAttribute('aria-hidden','true');s.appendChild(pl);
-  const id=asTip(sp,'tip--in');asTrig(s,id,(b?b.textContent.trim()+': ':'')+'vis detaljen')});
+  sp.classList.add('st-note')});  // round 7: the subtext shows at rest (Jonas 2026-12-08); no "+", no tip, not a button
 // Samtalen: the four moves are a stepper since correction round 1 (fb3); see FB3_JS
 // Battle Cards header: edition line and how-to under the title's info control
 (()=>{const head=document.querySelector('#battlecards .bc-head>div:first-child');if(!head)return;const title=head.querySelector('.bc-title');const rest=[...head.querySelectorAll(':scope>.bc-sub,:scope>.bc-how')];if(!title||!rest.length)return;
@@ -4781,7 +4810,9 @@ window.__ofilm={state:()=>vids.map(v=>({k:v.dataset.ofilm,where:v.parentElement.
 // round 6 (2026-12-08): the helper's "?" in the top bar drives the widget's own launcher (open/close, aria-expanded mirrored);
 // the panel opens under the bar (--fh-top). A hand click (or Enter/Space) on a "+" tile that "Fold alt ud" opened closes it.
 (()=>{const b=document.getElementById('helpBtn'),bar=document.querySelector('.mtop');if(!b||!bar)return;
-const top=()=>document.documentElement.style.setProperty('--fh-top',Math.round(bar.getBoundingClientRect().height+8)+'px');
+const mb=document.getElementById('menuBtn');
+const top=()=>{const d=document.documentElement.style;d.setProperty('--fh-top',Math.round(bar.getBoundingClientRect().height+8)+'px');
+  if(mb)d.setProperty('--fh-right',Math.max(0,Math.round(document.documentElement.clientWidth-mb.getBoundingClientRect().right))+'px')};
 top();addEventListener('resize',top);if(window.ResizeObserver)new ResizeObserver(top).observe(bar);
 let L=null;const link=()=>{if(L)return true;const h=document.querySelector('[data-frankly-helper]');L=h&&h.shadowRoot&&h.shadowRoot.getElementById('launcher');
   if(!L)return false;b.setAttribute('aria-expanded',L.getAttribute('aria-expanded')||'false');
@@ -4792,6 +4823,17 @@ const faClose=e=>{const t=e.target&&e.target.closest&&e.target.closest('.fb-trig
   if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;if(e.type==='keydown'&&e.target!==t)return;
   e.preventDefault();e.stopPropagation();window.__faTileSet(t,false)};
 addEventListener('click',faClose,true);addEventListener('keydown',faClose,true);
+})();
+</script>
+<script>
+// round 7 (2026-12-08): in the "Begrænsninger" tiles every number reserves the height of the tallest number in the grid, so
+// every subtext starts at the same height (a long number such as "Selvrisiko først" takes two lines at some widths); then
+// fb5 sizes the tiles again
+(()=>{const g=document.querySelector('#daekning .statgrid'),c=document.getElementById('content');if(!g)return;
+const fit=()=>{const bs=[...g.querySelectorAll('.stat>b')];bs.forEach(b=>b.style.removeProperty('min-height'));if(!g.getClientRects().length)return;
+  const m=Math.max(...bs.map(b=>b.getBoundingClientRect().height));if(m>0)bs.forEach(b=>b.style.minHeight=Math.ceil(m)+'px');if(window.__fbSizeTiles)window.__fbSizeTiles()};
+fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+if(c)new MutationObserver(()=>requestAnimationFrame(fit)).observe(c,{attributes:true,attributeFilter:['data-view']});
 })();
 </script>
 </body>
