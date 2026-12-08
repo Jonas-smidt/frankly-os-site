@@ -51,6 +51,11 @@ UPLOADABLE_HTML = (
     # v3 = v2 with the Danish-native copy (Jonas 2026-12-07 "ja lig den ind men lav en v 3
     # tak"; run 20261207-instore-salgsguide-v3): v2 unchanged; robots-Disallowed like v2.
     pathlib.Path("frankly-instore-salgsguide-v3.html"),
+    # Look test (Jonas 2026-12-08 "tager en underside som test, den med fakta"; run
+    # 20261208-instore-fakta-website-look-test): only v3's Forsikringsinfo section, set in the
+    # new website's /partnere design language. Uses the v3 media in assets/instore-guide/.
+    # noindex meta + robots-Disallowed like the native preview; no links from other pages.
+    pathlib.Path("frankly-instore-fakta-test.html"),
     pathlib.Path("frankly-attach-rate.html"),
     pathlib.Path("glass-lab.html"),
     pathlib.Path("glass-surface.html"),
