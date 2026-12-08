@@ -1787,56 +1787,79 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
 /* below 379 px "Tre måder at betale på:" no longer fits one line at 34 px; the clause then flows inline (3 lines, not 4) */
 @media(max-width:378px){.vh-clause{display:inline}}
 .nobr{white-space:nowrap}
-/* ══ round 5 (2026-12-07): "Fold alt ud" lives in the sticky top bar at every width ══ */
-.fold-all{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0;border:0;
-  font-family:var(--font-sans);font-weight:600;font-size:14px;line-height:1.2;color:var(--bordeaux);cursor:pointer;
-  background:var(--white);box-shadow:var(--shadow-lift);transition:background-color .2s var(--ease)}
+/* ══ round 6 (2026-12-08): the top bar holds "Fold alt ud", the helper "?" and Menu at every width ══ */
+.fold-all,.help-btn{flex:0 0 auto;margin:0;border:0;cursor:pointer;font-family:var(--font-sans)}
+.fold-all{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:0 16px;border-radius:999px;
+  font-weight:600;font-size:14px;line-height:1.2;color:var(--bordeaux);background:var(--white);box-shadow:var(--shadow-lift);
+  transition:background-color .2s var(--ease)}
 .fold-all[hidden]{display:inline-flex;visibility:hidden}
 .fold-all:hover,.fold-all[aria-expanded="true"]{background:var(--calm-pink)}
-.fold-all:focus-visible{outline:2px solid var(--bordeaux);outline-offset:2px}
-.fold-all .fa-ic,.fold-all .fa-t{display:grid;justify-items:start;text-align:left}
-.fold-all .fa-ic>*,.fold-all .fa-t>*{grid-area:1/1;white-space:nowrap}
-.fold-all svg{width:18px;height:18px}
-.fold-all[data-state="ud"] .fa-sammen,.fold-all[data-state="sammen"] .fa-ud{visibility:hidden}
-/* icon circle (one bar row, and phones): 44 px, label as a hover / focus tooltip under it */
-.fold-all{width:44px;height:44px;padding:0;border-radius:50%;margin-right:-12px}
-.fold-all .fa-t{position:absolute;right:0;top:calc(100% + 8px);display:block;padding:8px 14px;border-radius:999px;background:var(--white);
-  color:var(--bordeaux);box-shadow:0 0 0 1px rgba(45,0,17,.12),0 8px 24px rgba(45,0,17,.2);pointer-events:none;opacity:0;visibility:hidden;
-  transition:opacity .16s var(--ease),visibility 0s linear .16s}
-.fold-all .fa-t>*{display:block}
-.fold-all[data-state="ud"] .fa-t>.fa-sammen,.fold-all[data-state="sammen"] .fa-t>.fa-ud{display:none}
-@media(hover:hover){.fold-all:hover .fa-t{opacity:1;visibility:visible;transition:opacity .16s var(--ease),visibility 0s}}
-.fold-all:focus-visible .fa-t{opacity:1;visibility:visible;transition:opacity .16s var(--ease),visibility 0s}
-/* 1161-1179 px: one row needs 1168 px with the circle, so the two-row bar (round 2: 1001-1160) runs to 1179 */
-@media(min-width:1161px) and (max-width:1179px){
+.fold-all:focus-visible,.help-btn:focus-visible{outline:2px solid var(--bordeaux);outline-offset:2px}
+/* each state is one unit (icon + label); both share one grid cell, so the pill keeps the longer one's width and the
+   visible unit sits optically centred */
+.fold-all .fa-t{display:grid;justify-items:center;align-items:center}
+.fold-all .fa-t>span{grid-area:1/1;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.fold-all[data-state="ud"] .fa-t>.fa-sammen,.fold-all[data-state="sammen"] .fa-t>.fa-ud{visibility:hidden}
+.fold-all svg{width:17px;height:17px;flex:0 0 auto}
+.help-btn{display:inline-grid;place-items:center;width:39px;height:39px;padding:0;border-radius:50%;background:var(--bordeaux);color:var(--pink);
+  box-shadow:0 4px 14px rgba(45,0,17,.22);transition:transform .2s var(--ease)}
+.help-btn svg{width:21px;height:21px}
+.help-btn:hover{transform:scale(1.06)}
+.help-btn[hidden]{display:none}
+/* on the plum and bordeaux grounds a bordeaux disc disappears: white disc, bordeaux glyph */
+body[data-gv="betaling"] .help-btn,body[data-gv="samtale"] .help-btn{background:var(--white);color:var(--bordeaux);box-shadow:var(--shadow-lift)}
+body[data-gv="betaling"] .help-btn:focus-visible,body[data-gv="samtale"] .help-btn:focus-visible,
+body[data-gv="betaling"] .fold-all:focus-visible,body[data-gv="samtale"] .fold-all:focus-visible{outline-color:#FFF6FA}
+/* one bar row (>= 1272 px): logo | tabs | fold-all ? Menu; tighter tab pills and a 1224 px row make room for the label */
+@media(min-width:1272px){
+  .mtop{gap:16px;padding-left:max(24px,calc((100vw - 1224px)/2));padding-right:max(24px,calc((100vw - 1224px)/2))}
+  .vnav{gap:2px}
+  .vnav a{padding-left:12px;padding-right:12px}
+  .fold-all,.help-btn{margin-right:-8px}
+}
+/* 1161-1271 px: the two-row bar (round 2: 1001-1160) */
+@media(min-width:1161px) and (max-width:1271px){
   .mtop{flex-wrap:wrap;gap:10px 12px;padding-top:9px;padding-bottom:10px}
-  .menu-btn{margin-left:auto}
   .vnav{order:3;flex:1 0 100%;max-width:100%;margin:0;overflow-x:auto;scrollbar-width:none}
   .vnav::-webkit-scrollbar{display:none}
   .stepbody>.col:first-child{top:calc(var(--top-h) + 78px)}
   .content.full-mode>section[id]{scroll-margin-top:76px}
 }
-/* 701-1179 px, two bar rows: the labelled pill left of Menu, in the Menu button's look */
-@media(min-width:701px) and (max-width:1179px){
-  .fold-all{width:auto;height:auto;min-height:39px;padding:0 18px 0 14px;border-radius:999px;margin:0 0 0 auto}
-  .menu-btn{margin-left:0}
-  .fold-all .fa-t{position:static;display:grid;justify-items:center;padding:0;background:none;box-shadow:none;opacity:1;visibility:visible;transition:none}
-  .fold-all .fa-t>*{display:block}
-  .fold-all[data-state="ud"] .fa-t>.fa-sammen,.fold-all[data-state="sammen"] .fa-t>.fa-ud{display:block}
-  .fold-all svg{width:17px;height:17px}
+/* 701-1271 px, two rows: logo ... fold-all ? Menu */
+@media(min-width:701px) and (max-width:1271px){
+  .mtop>.fold-all{margin-left:auto}
+  .mtop>.menu-btn{margin-left:0}
+  .fold-all,.help-btn{margin-right:-4px}
 }
 @media(max-width:1000px){
-  .fold-all{background:var(--calm-pink);box-shadow:none}
+  .fold-all{min-height:44px;background:var(--calm-pink);box-shadow:none}
   .fold-all:hover{background:#FFC2D8}
   .fold-all[aria-expanded="true"]{background:var(--white);box-shadow:inset 0 0 0 1.5px var(--bordeaux)}
+  .help-btn{width:44px;height:44px;box-shadow:none}
 }
-@media(min-width:701px) and (max-width:1000px){.fold-all{min-height:44px}}
-/* phones: the first row is full, so the circle ends the tab row, outside the scrolling strip */
+/* phones: the first row is full (logo + Menu), so fold-all and ? end the tab row, outside the scrolling strip */
 @media(max-width:700px){
-  .mtop .vnav.vnav{flex:0 0 calc(100% - 56px);max-width:calc(100% - 56px)}  /* beats html.fh-ready .vnav (helper round) */
-  .fold-all{order:4;margin:0}
+  .mtop .vnav.vnav{flex:0 0 calc(100% - 104px);max-width:calc(100% - 104px)}  /* beats html.fh-ready .vnav (helper round) */
+  .mtop>.fold-all{order:4;margin:0 0 0 -4px;width:44px;height:44px;padding:0;border-radius:50%}
+  .mtop>.help-btn{order:5;margin:0 0 0 -4px}
+  .fold-all .fa-t>span{gap:0}
+  .fold-all .fa-l{position:absolute;right:0;top:calc(100% + 8px);padding:8px 14px;border-radius:999px;background:var(--white);color:var(--bordeaux);
+    box-shadow:0 0 0 1px rgba(45,0,17,.12),0 8px 24px rgba(45,0,17,.2);pointer-events:none;opacity:0;visibility:hidden}
+  .fold-all:focus-visible[data-state="ud"] .fa-ud .fa-l,.fold-all:focus-visible[data-state="sammen"] .fa-sammen .fa-l{opacity:1;visibility:visible}
 }
-@media(prefers-reduced-motion:reduce){.fold-all,.fold-all .fa-t{transition:none!important}}
+/* below 380 px the strip keeps the longest tab whole between its chevrons (Kundespørgsmål 130 px; 132 px clear with a
+   4 px gap to fold-all) */
+@media(max-width:379px){.vnav a{padding-left:10px;padding-right:10px}.mtop>.fold-all{margin-left:-8px}
+  .mtop .vnav.vnav{flex-basis:calc(100% - 100px);max-width:calc(100% - 100px)}}
+@media(prefers-reduced-motion:reduce){.fold-all,.help-btn{transition:none!important}}
+/* "+" tiles opened by "Fold alt ud": the stat tile's detail shows in place (the flow card's is-open rule already does) */
+.fb-trig.fa-open>.fb-plus{transform:rotate(45deg)}
+/* flow cards at 701-1000 px: "Bekræft og vælg betaling" takes two lines; the row keeps its one-line height */
+@media(min-width:701px) and (max-width:1000px){
+  .bigflow .flownode{padding-top:10.85px;padding-bottom:10.85px}  /* measured: 116.5 px, the round-4 one-line row */
+  .bigflow .flownode .fnum{margin-bottom:6px}
+  .bigflow .flownode>b{line-height:1.2;text-wrap:balance}
+}
 </style>
 </head>
 <body class="fl-head">
@@ -1859,7 +1882,8 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
   <nav class="vnav" aria-label="Guidens dele" data-v2-micro>
     <a href="#start" data-view-link="forside">Forside</a><a href="#trinene" data-view-link="salget">Oprettelse</a><a href="#trin3" data-view-link="betaling">Betalingsmåder</a><a href="#fakta" data-view-link="fakta">Forsikringsinfo</a><a href="#samtale" data-view-link="samtale">Kundespørgsmål</a><a href="#battlecards" data-view-link="traening">Salgshjælp</a>
   </nav>
-  <button class="fold-all" id="foldAll" type="button" aria-expanded="false" aria-controls="content" aria-label="Fold alt ud – alle afsnit på siden" data-state="ud"><span class="fa-ic" aria-hidden="true"><svg class="fa-ud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg class="fa-sammen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg></span><span class="fa-t" aria-hidden="true"><span class="fa-ud">Fold alt ud</span><span class="fa-sammen">Fold alt sammen</span></span></button>
+  <button class="fold-all" id="foldAll" type="button" aria-expanded="false" aria-controls="content" aria-label="Fold alt ud – alle afsnit på siden" data-state="ud"><span class="fa-t" aria-hidden="true"><span class="fa-ud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><span class="fa-l">Fold alt ud</span></span><span class="fa-sammen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg><span class="fa-l">Fold alt sammen</span></span></span></button>
+  <button class="help-btn" id="helpBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Åbn Frankly-hjælperen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 8.4a3.5 3.5 0 0 1 6.8 1.2c0 2.3-3.4 3.4-3.4 3.4"/><path d="M12 17.6h.01"/></svg></button>
   <button class="menu-btn" id="menuBtn" aria-label="Åbn menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg> Menu</button>
 </header>
 <div class="sb-scrim" id="sbScrim"></div>
@@ -3972,9 +3996,19 @@ const bar=document.querySelector('.mtop');
 const LABEL={ud:'Fold alt ud – alle afsnit på siden',sammen:'Fold alt sammen – alle afsnit på siden'};
 function scope(){const roots=content.classList.contains('full-mode')?[content]:[...content.querySelectorAll(':scope>[data-view].pg-show')];
   const fos=[],covs=[];roots.forEach(r=>{r.querySelectorAll('[data-fo]').forEach(f=>{if(foParts(f).b)fos.push(f)});r.querySelectorAll('.covcard').forEach(c=>{if(c.querySelector('.cov-more'))covs.push(c)})});
-  return {fos,covs}}
-function sync(){const {fos,covs}=scope();const n=fos.length+covs.length;btn.hidden=!n;
-  const all=n>0&&fos.every(f=>f.classList.contains('open'))&&covs.every(c=>c.classList.contains('show-p'));const k=all?'sammen':'ud';
+  // round 6: the "+" tiles of the view (flow cards, stat tiles; coverage tiles open with their cards); not in full mode,
+  // where every detail already shows
+  const tiles=[];if(!content.classList.contains('full-mode'))roots.forEach(r=>r.querySelectorAll('.fb-trig').forEach(t=>{
+    if(t.querySelector(':scope>.fb-plus,:scope>.st-plus')&&!t.closest('.covcard')&&document.getElementById(t.dataset.tipTrig))tiles.push(t)}));
+  return {fos,covs,tiles}}
+const tipOf=t=>document.getElementById(t.dataset.tipTrig);
+const tileOpen=t=>t.classList.contains('fa-open')||tipOf(t).classList.contains('is-open');
+function tileSet(t,open){const tp=tipOf(t);if(!tp)return;t.classList.toggle('fa-open',open);tp.classList.toggle('is-open',open);
+  t.classList.toggle('tip-on',open);t.setAttribute('aria-expanded',String(open))}
+window.__faTileSet=tileSet;
+function sync(){const {fos,covs,tiles}=scope();const n=fos.length+covs.length+tiles.length;btn.hidden=!n;
+  tiles.forEach(t=>{if(t.classList.contains('fa-open')&&t.getAttribute('aria-expanded')!=='true')t.setAttribute('aria-expanded','true')});
+  const all=n>0&&fos.every(f=>f.classList.contains('open'))&&covs.every(c=>c.classList.contains('show-p'))&&tiles.every(tileOpen);const k=all?'sammen':'ud';
   if(btn.dataset.state!==k){btn.dataset.state=k;btn.setAttribute('aria-expanded',String(all));btn.setAttribute('aria-label',LABEL[k])}}
 // keep the reader's place: the element under the top bar stays where it is; when the reader is inside a fold that closes, that
 // fold's own header comes to the top instead, so "Fold alt sammen" never leaves the page somewhere else (or on the footer)
@@ -3997,10 +4031,11 @@ function startHold(an){endHold();document.documentElement.style.setProperty('ove
   const tick=()=>{if(!hold)return;const r=hold.a.getBoundingClientRect();if(!r.height&&!r.width){endHold();return}
     const d=r.top-hold.want;if(Math.abs(d)>=1)window.scrollBy({top:d,behavior:'instant'});
     if(performance.now()>hold.until){endHold();return}hold.raf=requestAnimationFrame(tick)};tick()}
-btn.addEventListener('click',()=>{const {fos,covs}=scope();if(!fos.length&&!covs.length)return;const open=btn.dataset.state!=='sammen';
+btn.addEventListener('click',()=>{const {fos,covs,tiles}=scope();if(!fos.length&&!covs.length&&!tiles.length)return;const open=btn.dataset.state!=='sammen';
   const an=anchorFor(open,fos,covs);
   fos.forEach(f=>{if(f.classList.contains('open')!==open)foSet(f,open)});
   covs.forEach(c=>{if(c.classList.contains('show-p')!==open)covSet(c,open)});
+  tiles.forEach(t=>tileSet(t,open));
   if(an)startHold(an);sync()});
 // like the helper launcher: an open guide tip that lies under the button hides it until the tip closes or scrolls clear
 function tuck(){const B=btn.getBoundingClientRect();let hit=false;
@@ -4218,6 +4253,10 @@ p.body:last-of-type{margin-bottom:16px}
   .opt:hover .ico,.opt:hover .ico svg,.opt:hover .arw{transform:none}
   .screen.on{animation:none}
 }
+/* round 6 (2026-12-08): the launcher lives in the page's top bar (#helpBtn); the panel opens under the bar */
+.launcher{display:none!important}
+.panel{top:var(--fh-top,80px); bottom:auto; max-height:calc(100vh - var(--fh-top,80px) - 16px)}
+@media(max-width:520px){ .panel{top:var(--fh-top,80px); bottom:auto; height:calc(100vh - var(--fh-top,80px) - 8px - env(safe-area-inset-bottom, 0px))} }
 `;
   var shell = document.createElement("div");
   shell.className = "fw";
@@ -4344,7 +4383,7 @@ p.body:last-of-type{margin-bottom:16px}
     panel.classList.remove("open");
     launcher.setAttribute("aria-expanded", "false");
     panel.inert = true;
-    if (returnFocus !== false) launcher.focus();
+    if (returnFocus !== false) (document.getElementById("helpBtn") || launcher).focus();
   }
   // a jump uses the guide's own routing: the same history entry and go() an in-page link uses, so the view, the step
   // panel and the focus land exactly as they do from the view tabs
@@ -4505,7 +4544,7 @@ function place(t){t.classList.remove('tip--r');t.style.removeProperty('--dx');
   const vw=document.documentElement.clientWidth;let r=t.getBoundingClientRect();
   if(r.right>vw-12){t.classList.add('tip--r');r=t.getBoundingClientRect()}
   if(r.left<12)t.style.setProperty('--dx',(12-r.left+(t.classList.contains('tip--r')?0:0))+'px')}
-function setTip(t,open,pin){if(!t)return;
+function setTip(t,open,pin){if(!t)return;if(!open&&t.closest('.fa-open')){if(openTip===t){openTip=null;pinned=false}return}
   if(open){if(openTip&&openTip!==t)setTip(openTip,false);openTip=t;pinned=!!pin}else if(openTip===t){openTip=null;pinned=false}
   t.classList.toggle('is-open',open);
   const host=t.closest('[data-tip-host]');if(host)host.classList.toggle('tip-on',open);
@@ -4736,6 +4775,23 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)vids.forEac
 const onRm=()=>{if(rm.matches)vids.forEach(stop);else vis.forEach(play)};
 if(rm.addEventListener)rm.addEventListener('change',onRm);else if(rm.addListener)rm.addListener(onRm);
 window.__ofilm={state:()=>vids.map(v=>({k:v.dataset.ofilm,where:v.parentElement.className,src:!!v.getAttribute('src'),paused:v.paused,t:+v.currentTime.toFixed(3),onScreen:vis.has(v)}))};
+})();
+</script>
+<script>
+// round 6 (2026-12-08): the helper's "?" in the top bar drives the widget's own launcher (open/close, aria-expanded mirrored);
+// the panel opens under the bar (--fh-top). A hand click (or Enter/Space) on a "+" tile that "Fold alt ud" opened closes it.
+(()=>{const b=document.getElementById('helpBtn'),bar=document.querySelector('.mtop');if(!b||!bar)return;
+const top=()=>document.documentElement.style.setProperty('--fh-top',Math.round(bar.getBoundingClientRect().height+8)+'px');
+top();addEventListener('resize',top);if(window.ResizeObserver)new ResizeObserver(top).observe(bar);
+let L=null;const link=()=>{if(L)return true;const h=document.querySelector('[data-frankly-helper]');L=h&&h.shadowRoot&&h.shadowRoot.getElementById('launcher');
+  if(!L)return false;b.setAttribute('aria-expanded',L.getAttribute('aria-expanded')||'false');
+  new MutationObserver(()=>b.setAttribute('aria-expanded',L.getAttribute('aria-expanded')||'false')).observe(L,{attributes:true,attributeFilter:['aria-expanded']});return true};
+if(!link())addEventListener('load',link,{once:true});
+b.addEventListener('click',()=>{if(link())L.click()});
+const faClose=e=>{const t=e.target&&e.target.closest&&e.target.closest('.fb-trig.fa-open');if(!t||!window.__faTileSet)return;
+  if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;if(e.type==='keydown'&&e.target!==t)return;
+  e.preventDefault();e.stopPropagation();window.__faTileSet(t,false)};
+addEventListener('click',faClose,true);addEventListener('keydown',faClose,true);
 })();
 </script>
 </body>
