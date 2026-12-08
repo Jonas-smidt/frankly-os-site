@@ -258,6 +258,16 @@ def build_manifest(root=pathlib.Path(".")):
             if src.is_dir():
                 continue
             manifest[src.relative_to(root).as_posix()] = src
+    # GreenMind In-Store prototype (Mickey's build, Lab 2026-12-08) — same directory-page
+    # shape as effekt-lab/marketing: main() rglob-copies the whole instore/ tree (HTML gated,
+    # images/fonts verbatim), so the manifest must too. KEEP IN LOCKSTEP with main().
+    # slack-link.js is deliberately NOT in the tree (Slack link held back).
+    instore_dir = root / "instore"
+    if instore_dir.exists():
+        for src in sorted(instore_dir.rglob("*")):
+            if src.is_dir():
+                continue
+            manifest[src.relative_to(root).as_posix()] = src
     manifest[".nojekyll"] = None
     domain = os.environ.get("SITE_DOMAIN", "").strip()
     if not domain and (root / "CNAME").exists():
@@ -476,6 +486,20 @@ def main():
                 marketing_pages += 1
         print(f"marketing/ -> {marketing_pages} page(s) + assets")
 
+    # GreenMind In-Store prototype — copy the whole tree; HTML is gated, noindex and
+    # robots-Disallowed (/instore/). KEEP IN LOCKSTEP with build_manifest() above.
+    instore_dir = pathlib.Path("instore")
+    instore_html = set()
+    if instore_dir.exists():
+        for src in sorted(instore_dir.rglob("*")):
+            if src.is_dir():
+                continue
+            is_html = src.suffix.lower() in {".html", ".htm"}
+            copy_file(src, SITE_DIR / src, gated=is_html)
+            if is_html:
+                instore_html.add(src.as_posix())
+        print(f"instore/ -> {len(instore_html)} page(s) + assets")
+
     (SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
     domain = os.environ.get("SITE_DOMAIN", "").strip()
     if not domain and pathlib.Path("CNAME").exists():
@@ -483,7 +507,7 @@ def main():
     if domain:
         (SITE_DIR / "CNAME").write_text(domain + "\n", encoding="utf-8")
 
-    gated_rel = {ENTRY_FILE.as_posix()} | {p.as_posix() for p in UPLOADABLE_HTML}
+    gated_rel = {ENTRY_FILE.as_posix()} | {p.as_posix() for p in UPLOADABLE_HTML} | instore_html
     assert_gate_posture(SITE_DIR, gated_rel)
 
     print(

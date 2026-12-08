@@ -47,5 +47,6 @@ Disallow: /frankly-os-simply.html
 Disallow: /assets/video/
 Disallow: /marketing/
 Disallow: /effekt-lab/
+Disallow: /instore/
 
 Sitemap: https://os.franklydesign.dk/sitemap.xml
