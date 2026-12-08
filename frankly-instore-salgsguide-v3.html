@@ -1752,23 +1752,6 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
 @media(min-width:701px) and (max-width:711px){.door-t{font-size:16px}}
 @media(max-width:387px){.door-t{font-size:17px}}
 @media(max-width:367px){.door-t{font-size:16px}.door-link{grid-template-columns:80px 1fr!important}.door-art{width:80px}}
-/* fold-all: one pill, bottom left on every view at every width, level with the helper launcher bottom right; the Menu
-   button's look (white pill, 14 px semibold, 17 px icon); both labels share one grid cell, so the pill keeps the width of
-   the longer label and never moves or resizes when the label changes */
-.fold-all{position:fixed;left:26px;bottom:calc(34px + env(safe-area-inset-bottom,0px));z-index:84;display:inline-flex;align-items:center;gap:8px;
-  min-height:44px;margin:0;padding:0 18px 0 15px;border:0;border-radius:999px;background:var(--white);color:var(--bordeaux);
-  font-family:var(--font-sans);font-weight:600;font-size:14px;line-height:1.2;cursor:pointer;box-shadow:var(--shadow-lift),var(--shadow-soft);
-  transition:background-color .2s var(--ease),opacity .2s var(--ease),visibility 0s}
-.fold-all[hidden]{display:none}
-.fold-all:hover,.fold-all[aria-expanded="true"]{background:var(--calm-pink)}
-.fold-all:focus-visible{outline:2px solid var(--bordeaux);outline-offset:2px;box-shadow:0 0 0 6px #FFF6FA,var(--shadow-soft)}
-.fold-all .fa-ic,.fold-all .fa-t{display:grid;justify-items:start;text-align:left}
-.fold-all .fa-ic>*,.fold-all .fa-t>*{grid-area:1/1;white-space:nowrap}
-.fold-all svg{width:17px;height:17px}
-.fold-all[data-state="ud"] .fa-sammen,.fold-all[data-state="sammen"] .fa-ud{visibility:hidden}
-.fold-all.tucked{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s var(--ease),visibility 0s linear .2s}
-@media(max-width:520px){.fold-all{left:16px;bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
-@media(prefers-reduced-motion:reduce){.fold-all,.fold-all.tucked{transition:none}}
 @media print{.fold-all{display:none!important}}
 /* ══ round 3 (2026-12-07): object films, GreenMind hero, 2x screenshots ══ */
 /* the GreenMind photo: the customer and the shop assistant sit in the right half; at 1440 the slot shows the right
@@ -1793,24 +1776,6 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
 /* re-captured app shots: never wider than intrinsic/2, so they stay 2x-sharp */
 .shot.cap-454{max-width:454px!important}.shot.cap-511{max-width:511px!important}.shot.cap-517{max-width:517px!important}
 /* ══ round 4 (2026-12-07): fold-all circle below 1740 px, film headroom, balanced view titles ══ */
-/* below 1740 px the labelled pill would reach the text column ((vw-1200)/2, from 1612 px) or the payment panels' own side
-   arrow (column - 70 px, from 1740 px): a 60 px circle at the helper launcher's level,
-   mirrored bottom left; the label is an overlay flyout (hover, keyboard focus, and a short peek on touch), never moving content */
-@media(max-width:1739px){
-  .fold-all{left:26px;bottom:calc(26px + env(safe-area-inset-bottom,0px));width:60px;height:60px;min-height:0;padding:0;gap:0;
-    justify-content:center;border-radius:50%;box-shadow:0 0 0 1px rgba(45,0,17,.14),0 8px 28px rgba(45,0,17,.26)}
-  .fold-all svg{width:26px;height:26px}
-  .fold-all .fa-t{position:absolute;left:calc(100% + 10px);top:50%;display:block;padding:10px 16px;border-radius:999px;
-    background:var(--white);color:var(--bordeaux);box-shadow:0 0 0 1px rgba(45,0,17,.12),0 8px 24px rgba(45,0,17,.2);
-    white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transform:translate(-6px,-50%);
-    transition:opacity .18s var(--ease),transform .18s var(--ease),visibility 0s linear .18s}
-  .fold-all .fa-t>*{display:block}
-  .fold-all[data-state="ud"] .fa-t>.fa-sammen,.fold-all[data-state="sammen"] .fa-t>.fa-ud{display:none}
-  .fold-all:hover .fa-t,.fold-all:focus-visible .fa-t,.fold-all.peek .fa-t{opacity:1;visibility:visible;transform:translate(0,-50%);
-    transition:opacity .18s var(--ease),transform .18s var(--ease),visibility 0s}
-}
-@media(max-width:520px){.fold-all{left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
-@media(prefers-reduced-motion:reduce){.fold-all .fa-t{transition:none!important}}
 /* films: bottom-aligned (the plinth stays flush on the bottom edge), scaled so the highest pixel of object and backdrop over
    the whole loop clears the top edge (measured on decoded frames, qa/round4) */
 .door-art--film>.ofilm,.fo-art--film>.ofilm{top:auto;height:84%}
@@ -1822,6 +1787,56 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
 /* below 379 px "Tre måder at betale på:" no longer fits one line at 34 px; the clause then flows inline (3 lines, not 4) */
 @media(max-width:378px){.vh-clause{display:inline}}
 .nobr{white-space:nowrap}
+/* ══ round 5 (2026-12-07): "Fold alt ud" lives in the sticky top bar at every width ══ */
+.fold-all{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0;border:0;
+  font-family:var(--font-sans);font-weight:600;font-size:14px;line-height:1.2;color:var(--bordeaux);cursor:pointer;
+  background:var(--white);box-shadow:var(--shadow-lift);transition:background-color .2s var(--ease)}
+.fold-all[hidden]{display:inline-flex;visibility:hidden}
+.fold-all:hover,.fold-all[aria-expanded="true"]{background:var(--calm-pink)}
+.fold-all:focus-visible{outline:2px solid var(--bordeaux);outline-offset:2px}
+.fold-all .fa-ic,.fold-all .fa-t{display:grid;justify-items:start;text-align:left}
+.fold-all .fa-ic>*,.fold-all .fa-t>*{grid-area:1/1;white-space:nowrap}
+.fold-all svg{width:18px;height:18px}
+.fold-all[data-state="ud"] .fa-sammen,.fold-all[data-state="sammen"] .fa-ud{visibility:hidden}
+/* icon circle (one bar row, and phones): 44 px, label as a hover / focus tooltip under it */
+.fold-all{width:44px;height:44px;padding:0;border-radius:50%;margin-right:-12px}
+.fold-all .fa-t{position:absolute;right:0;top:calc(100% + 8px);display:block;padding:8px 14px;border-radius:999px;background:var(--white);
+  color:var(--bordeaux);box-shadow:0 0 0 1px rgba(45,0,17,.12),0 8px 24px rgba(45,0,17,.2);pointer-events:none;opacity:0;visibility:hidden;
+  transition:opacity .16s var(--ease),visibility 0s linear .16s}
+.fold-all .fa-t>*{display:block}
+.fold-all[data-state="ud"] .fa-t>.fa-sammen,.fold-all[data-state="sammen"] .fa-t>.fa-ud{display:none}
+@media(hover:hover){.fold-all:hover .fa-t{opacity:1;visibility:visible;transition:opacity .16s var(--ease),visibility 0s}}
+.fold-all:focus-visible .fa-t{opacity:1;visibility:visible;transition:opacity .16s var(--ease),visibility 0s}
+/* 1161-1179 px: one row needs 1168 px with the circle, so the two-row bar (round 2: 1001-1160) runs to 1179 */
+@media(min-width:1161px) and (max-width:1179px){
+  .mtop{flex-wrap:wrap;gap:10px 12px;padding-top:9px;padding-bottom:10px}
+  .menu-btn{margin-left:auto}
+  .vnav{order:3;flex:1 0 100%;max-width:100%;margin:0;overflow-x:auto;scrollbar-width:none}
+  .vnav::-webkit-scrollbar{display:none}
+  .stepbody>.col:first-child{top:calc(var(--top-h) + 78px)}
+  .content.full-mode>section[id]{scroll-margin-top:76px}
+}
+/* 701-1179 px, two bar rows: the labelled pill left of Menu, in the Menu button's look */
+@media(min-width:701px) and (max-width:1179px){
+  .fold-all{width:auto;height:auto;min-height:39px;padding:0 18px 0 14px;border-radius:999px;margin:0 0 0 auto}
+  .menu-btn{margin-left:0}
+  .fold-all .fa-t{position:static;display:grid;justify-items:center;padding:0;background:none;box-shadow:none;opacity:1;visibility:visible;transition:none}
+  .fold-all .fa-t>*{display:block}
+  .fold-all[data-state="ud"] .fa-t>.fa-sammen,.fold-all[data-state="sammen"] .fa-t>.fa-ud{display:block}
+  .fold-all svg{width:17px;height:17px}
+}
+@media(max-width:1000px){
+  .fold-all{background:var(--calm-pink);box-shadow:none}
+  .fold-all:hover{background:#FFC2D8}
+  .fold-all[aria-expanded="true"]{background:var(--white);box-shadow:inset 0 0 0 1.5px var(--bordeaux)}
+}
+@media(min-width:701px) and (max-width:1000px){.fold-all{min-height:44px}}
+/* phones: the first row is full, so the circle ends the tab row, outside the scrolling strip */
+@media(max-width:700px){
+  .mtop .vnav.vnav{flex:0 0 calc(100% - 56px);max-width:calc(100% - 56px)}  /* beats html.fh-ready .vnav (helper round) */
+  .fold-all{order:4;margin:0}
+}
+@media(prefers-reduced-motion:reduce){.fold-all,.fold-all .fa-t{transition:none!important}}
 </style>
 </head>
 <body class="fl-head">
@@ -1844,9 +1859,9 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
   <nav class="vnav" aria-label="Guidens dele" data-v2-micro>
     <a href="#start" data-view-link="forside">Forside</a><a href="#trinene" data-view-link="salget">Oprettelse</a><a href="#trin3" data-view-link="betaling">Betalingsmåder</a><a href="#fakta" data-view-link="fakta">Forsikringsinfo</a><a href="#samtale" data-view-link="samtale">Kundespørgsmål</a><a href="#battlecards" data-view-link="traening">Salgshjælp</a>
   </nav>
+  <button class="fold-all" id="foldAll" type="button" aria-expanded="false" aria-controls="content" aria-label="Fold alt ud – alle afsnit på siden" data-state="ud"><span class="fa-ic" aria-hidden="true"><svg class="fa-ud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg class="fa-sammen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg></span><span class="fa-t" aria-hidden="true"><span class="fa-ud">Fold alt ud</span><span class="fa-sammen">Fold alt sammen</span></span></button>
   <button class="menu-btn" id="menuBtn" aria-label="Åbn menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg> Menu</button>
 </header>
-<button class="fold-all" id="foldAll" type="button" aria-expanded="false" aria-controls="content" aria-label="Fold alt ud – alle afsnit på siden" data-state="ud"><span class="fa-ic" aria-hidden="true"><svg class="fa-ud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg class="fa-sammen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg></span><span class="fa-t" aria-hidden="true"><span class="fa-ud">Fold alt ud</span><span class="fa-sammen">Fold alt sammen</span></span></button>
 <div class="sb-scrim" id="sbScrim"></div>
 <aside class="sidebar" id="sidebar">
   <a class="sb-logo" href="#start">Frankly<span class="tm">™</span></a>
@@ -1869,7 +1884,7 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
       <ul class="sb-sub-nav" id="trinSub">
         <li><a href="#trin0"><span class="stepn">1</span>Log ind</a></li>
         <li><a href="#trin1"><span class="stepn">2</span>Tilføj produkter</a></li>
-        <li><a href="#trin2"><span class="stepn">3</span>Bekræft</a></li>
+        <li><a href="#trin2"><span class="stepn">3</span>Bekræft og vælg betaling</a></li>
         <li><a href="#trin3"><span class="stepn">4</span>Kunden betaler</a></li>
       </ul>
     </li>
@@ -2134,11 +2149,11 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
   </div>
   <div class="card bigflow reveal" style="margin-top:22px">
     <div class="mainflow">
-      <div class="flownode"><div class="fnum">1</div><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg></div><b>Login</b><span>butikkens login</span></div>
+      <div class="flownode"><div class="fnum">1</div><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg></div><b>Log ind</b><span>butikkens login</span></div>
       <div class="flowarrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
       <div class="flownode"><div class="fnum">2</div><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><b>Tilføj produkter</b><span>priserne beregnes automatisk</span></div>
       <div class="flowarrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
-      <div class="flownode"><div class="fnum">3</div><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></div><b>Bekræft og betal</b><span>vælg betalingsmetode</span></div>
+      <div class="flownode"><div class="fnum">3</div><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></div><b>Bekræft og vælg betaling</b><span>vælg betalingsmetode</span></div>
       <div class="flowarrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
       <div class="flownode fn4"><div class="fnum">4</div><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></div><b>Kunden betaler</b><span>tre muligheder: se nedenfor</span></div>
     </div>
@@ -2187,7 +2202,7 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
     </div>
     <figure class="vh-art vh-art--film" aria-hidden="true"><video class="ofilm" data-ofilm="laptop" muted loop playsinline autoplay preload="metadata" poster="assets/instore-guide/film-laptop-poster.jpg" data-src="assets/instore-guide/film-laptop.mp4" width="480" height="480" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video></figure>
   </div>
-  <nav class="stepper" aria-label="Trinene i salget" data-v2-micro><a href="#overblik" data-step="overblik"><span class="sp-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6a3 3 0 0 0 3-3V9"/></svg></span><span class="sp-t">Hele forløbet</span></a><a href="#trin0" data-step="trin0" aria-current="step"><span class="sp-n">1</span><span class="sp-t">Log ind</span></a><a href="#trin1" data-step="trin1"><span class="sp-n">2</span><span class="sp-t">Tilføj produkter</span></a><a href="#trin2" data-step="trin2"><span class="sp-n">3</span><span class="sp-t">Bekræft</span></a><a href="#trin3" data-step="trin3"><span class="sp-n">4</span><span class="sp-t">Kunden betaler</span></a></nav>
+  <nav class="stepper" aria-label="Trinene i salget" data-v2-micro><a href="#overblik" data-step="overblik"><span class="sp-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6a3 3 0 0 0 3-3V9"/></svg></span><span class="sp-t">Hele forløbet</span></a><a href="#trin0" data-step="trin0" aria-current="step"><span class="sp-n">1</span><span class="sp-t">Log ind</span></a><a href="#trin1" data-step="trin1"><span class="sp-n">2</span><span class="sp-t">Tilføj produkter</span></a><a href="#trin2" data-step="trin2"><span class="sp-n">3</span><span class="sp-t">Bekræft og vælg betaling</span></a><a href="#trin3" data-step="trin3"><span class="sp-n">4</span><span class="sp-t">Kunden betaler</span></a></nav>
 </section>
 <section id="trin0" class="wrap" data-view="salget" data-step-panel="trin0">
   <div class="card stepcard reveal">
@@ -2320,7 +2335,7 @@ html.fh-ready .main-col{padding-bottom:calc(98px + env(safe-area-inset-bottom,0p
     </div>
     <figure class="vh-art vh-art--phone" style="--art:var(--bc-img-phone)" aria-hidden="true"></figure>
   </div>
-  <nav class="stepper" aria-label="Trinene i salget" data-v2-micro><a href="#overblik" data-step="overblik"><span class="sp-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6a3 3 0 0 0 3-3V9"/></svg></span><span class="sp-t">Hele forløbet</span></a><a href="#trin0" data-step="trin0"><span class="sp-n">1</span><span class="sp-t">Log ind</span></a><a href="#trin1" data-step="trin1"><span class="sp-n">2</span><span class="sp-t">Tilføj produkter</span></a><a href="#trin2" data-step="trin2"><span class="sp-n">3</span><span class="sp-t">Bekræft</span></a><a href="#trin3" data-step="trin3" aria-current="step"><span class="sp-n">4</span><span class="sp-t">Kunden betaler</span></a></nav>
+  <nav class="stepper" aria-label="Trinene i salget" data-v2-micro><a href="#overblik" data-step="overblik"><span class="sp-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6a3 3 0 0 0 3-3V9"/></svg></span><span class="sp-t">Hele forløbet</span></a><a href="#trin0" data-step="trin0"><span class="sp-n">1</span><span class="sp-t">Log ind</span></a><a href="#trin1" data-step="trin1"><span class="sp-n">2</span><span class="sp-t">Tilføj produkter</span></a><a href="#trin2" data-step="trin2"><span class="sp-n">3</span><span class="sp-t">Bekræft og vælg betaling</span></a><a href="#trin3" data-step="trin3" aria-current="step"><span class="sp-n">4</span><span class="sp-t">Kunden betaler</span></a></nav>
   <div class="reveal ways">
     <div class="waygrid">
       <button class="waycard w1" type="button" data-way="mp" aria-describedby="wayfoot-mp"><span class="wic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span><span class="wnum">1</span><b>MobilePay</b><span>Kunden godkender i sin egen app. Du skal ikke bruge kontaktoplysninger på forhånd.</span></button>
@@ -4721,22 +4736,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)vids.forEac
 const onRm=()=>{if(rm.matches)vids.forEach(stop);else vis.forEach(play)};
 if(rm.addEventListener)rm.addEventListener('change',onRm);else if(rm.addListener)rm.addListener(onRm);
 window.__ofilm={state:()=>vids.map(v=>({k:v.dataset.ofilm,where:v.parentElement.className,src:!!v.getAttribute('src'),paused:v.paused,t:+v.currentTime.toFixed(3),onScreen:vis.has(v)}))};
-})();
-</script>
-<script>
-// round 4 (2026-12-07): the fold-all circle (below 1740 px) shows its label as a flyout for 3 s the first time it appears in a
-// session, and after each tap on touch / phone widths (no hover there). Overlay only: nothing on the page moves.
-(()=>{const b=document.getElementById('foldAll');if(!b||!window.matchMedia)return;
-const circ=matchMedia('(max-width:1739px)'),touch=matchMedia('(hover:none),(max-width:700px)');let tm=0;
-const peek=ms=>{if(!circ.matches||b.hidden||b.classList.contains('tucked'))return;b.classList.add('peek');clearTimeout(tm);
-  tm=setTimeout(()=>b.classList.remove('peek'),ms||3000)};
-b.addEventListener('click',()=>{if(touch.matches)peek()});
-let seen=false;try{seen=sessionStorage.getItem('frankly-fold-all-seen')==='1'}catch(e){}
-const first=()=>{if(seen||!circ.matches||b.hidden)return;seen=true;try{sessionStorage.setItem('frankly-fold-all-seen','1')}catch(e){}
-  setTimeout(()=>peek(),600)};
-if(document.readyState==='complete')first();else addEventListener('load',first,{once:true});
-if(circ.addEventListener)circ.addEventListener('change',first);
-window.__foldAllPeek={peek,state:()=>b.classList.contains('peek')};
 })();
 </script>
 </body>
