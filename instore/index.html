@@ -52,6 +52,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[data-preview]:f
 .demo-pop b{display:block;margin-bottom:6px}
 .demo-pop input{width:100%;accent-color:var(--ink)}
 .demo-pop span{color:var(--muted);font-size:12px}
+.demo-pop .role button,.demo-pop .role button span{font-size:12.5px;color:var(--muted)}.demo-pop .role button.on{color:#fff}
+.demo-note{display:block;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.proto-wrap{display:flex;align-items:center;gap:10px}
+.adm-flag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap}.adm-flag svg.lucide{width:14px;height:14px}
+#menuBtn{min-width:44px;min-height:44px;display:grid;place-items:center;margin:0 -10px 0 -13px}
 .v2-tog{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 .v2-tog input{width:auto;margin-top:3px;flex:none}
 .v2-tog b{margin-bottom:1px}
@@ -62,11 +67,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[data-preview]:f
 .unread{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--pink-2);color:var(--ink);font-size:11.5px;font-weight:600;line-height:1;font-style:normal}
 .nav-unread{font-size:10px;font-weight:600;background:var(--pink-2);color:var(--ink);padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:2px;font-style:normal;white-space:nowrap}
 .newtag{font-size:12px;font-weight:600;background:var(--pink-2);color:var(--ink);padding:5px 10px;border-radius:999px;line-height:1;white-space:nowrap}
-.role{margin-left:auto;display:flex;background:var(--stone);border-radius:999px;padding:3px}
-.role button{padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--muted);display:flex;gap:6px;align-items:center}
+.role{display:flex;margin:2px 0 8px;background:var(--stone);border-radius:999px;padding:3px}
+.role button{flex:1;justify-content:center;padding:8px 10px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--muted);display:flex;gap:6px;align-items:center}
 .role button svg.lucide{width:14px;height:14px}
 .role button.on{background:var(--ink);color:#fff}
-.lang{display:flex;background:var(--stone);border-radius:999px;padding:3px}
+.topbar>#openOrder{margin-left:auto}
+.lang{margin-left:auto;display:flex;background:var(--stone);border-radius:999px;padding:3px}
 .lang button{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;color:var(--muted)}
 .lang button.on{background:#fff;color:var(--ink)}
 
@@ -270,7 +276,17 @@ h1{font-size:44px;line-height:1.04;letter-spacing:-.035em;margin:10px 0 10px}
 .scene{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .28s ease;pointer-events:none}
 .scene svg,.scene img{display:block;width:100%;height:100%}
 .scene img{object-fit:cover;max-width:none}
-.scene-chip{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;line-height:1;padding:6px 10px 6px 8px;border-radius:999px;background:rgba(45,0,17,.86);color:#fff}
+.scene-chip{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;line-height:1;padding:9px 13px 9px 11px;min-height:36px;border:0;border-radius:999px;background:rgba(45,0,17,.86);color:#fff;z-index:4;cursor:pointer;font-family:inherit}
+.scene-chip::after{content:"";position:absolute;inset:-6px}
+.scene-chip:hover{background:var(--ink)}
+.an-goal{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:8px}
+.an-goal-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.an-goal-h b{color:var(--ink);font-size:15px;font-weight:600}
+.an-goal-b{height:10px;border-radius:999px;background:var(--stone);overflow:hidden}
+.an-goal-b i{display:block;height:100%;border-radius:999px;background:var(--pink-2)}
+.an-goal small{font-size:13px;color:var(--muted)}
+.an-more{margin-top:14px;width:100%}
+.avatar.sm svg.lucide{width:14px;height:14px}
 .scene-chip svg.lucide{width:13px;height:13px}
 .tile .tag{transition:opacity .2s}
 @media (hover:hover){.tile[data-preview]:hover .scene{opacity:1}.tile[data-preview]:hover .tag{opacity:0}}
@@ -291,7 +307,7 @@ h1{font-size:44px;line-height:1.04;letter-spacing:-.035em;margin:10px 0 10px}
 .line .mini{box-shadow:0 2px 5px rgba(45,0,17,.25)}
 .line div{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.25}
 .line div small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
-.line button{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--muted)}
+.line button{width:40px;height:40px;flex:none;border-radius:8px;display:grid;place-items:center;color:var(--muted)}
 .line button:hover{background:var(--stone);color:var(--ink)}
 .field label,.field .lbl{display:block;font-size:13.5px;font-weight:600;margin-bottom:7px}
 .field em{font-style:normal;font-weight:400;color:var(--ink-2)}
@@ -341,8 +357,13 @@ h1{font-size:44px;line-height:1.04;letter-spacing:-.035em;margin:10px 0 10px}
 .st.wait{background:#FFEFC9;color:#6B4700}
 .st.ok,.st.part,.st.ship{background:#DDF1E5;color:#1E6B41}
 .st.no{background:#FBDDE3;color:#8E1B33}
+.st.cancel{background:#ECEAE5;color:#5b5553}
+.ord-undo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;font-size:14px}
+.linkbtn{background:none;border:0;padding:10px 0;min-height:40px;font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkbtn:hover{color:var(--ink)}
 .st svg.lucide{width:14px;height:14px;stroke-width:2.6;flex:none}
 .ord-items{font-size:15px;margin-top:10px}
+.ord-own{font-size:13.5px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
 .ord-msg{margin-top:14px;display:flex;gap:12px;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px;align-items:flex-start}
 .ord-msg .avatar{width:28px;height:28px;font-size:11px;background:var(--pink);color:var(--ink)}
 .prog{display:flex;gap:4px;margin-top:14px}
@@ -573,7 +594,7 @@ details.slack .slk{margin-top:12px}
 
 @media (max-width:1100px){
   .topbar>.only-narrow{margin-left:auto}
-  .topbar>.only-narrow:not([hidden])+.role{margin-left:0}
+  .topbar>.only-narrow:not([hidden])~.lang{margin-left:0}
   .proto span{display:none}
   .proto{padding:7px}
   .page{grid-template-columns:minmax(0,1fr)}
@@ -755,8 +776,10 @@ details.slack .slk{margin-top:12px}
   <button id="menuBtn" aria-label="Åbn menu"><i data-lucide="menu"></i></button>
   <div class="logo">frankly<sup>™</sup></div>
   <div class="proto-wrap">
-    <button class="proto" id="protoBtn" aria-expanded="false"><i data-lucide="flask-conical"></i><span>Prototype · demo</span></button>
+    <button class="proto" id="protoBtn" aria-expanded="false"><i data-lucide="flask-conical"></i><span>Prototype · demo</span></button><span class="adm-flag" id="admFlag" hidden><i data-lucide="shield-check"></i>Franklys interne side</span>
     <div class="demo-pop" id="demoPop" hidden>
+      <b>Vis som</b><div class="role" aria-label="Vis som"><button class="on" data-role="store"><i data-lucide="store"></i>Butik</button><button data-role="admin"><i data-lucide="shield-check"></i>Frankly · Casper</button></div>
+      <span class="demo-note">I den rigtige portal ser butikken aldrig Frankly-siden. Den ligger bag Franklys eget login.</span>
       <label class="v2-tog"><input type="checkbox" id="v2Tog"><span><b>Vis 2.0-idéerne</b>Mål, badges, præmier, sælgere og tips. Er skjult i første udgave.</span></label>
       <div id="demoV2" hidden>
         <b>Demo: måned i 2027</b>
@@ -766,26 +789,25 @@ details.slack .slk{margin-top:12px}
         <input type="range" min="0" max="450" step="1" id="salesRange" aria-label="Antal salg i måneden">
         <span>Træk for at se mål, badges og præmier låse op.</span>
       </div>
+      <button class="btn ghost small" id="resetDemo" style="margin-top:12px;width:100%"><i data-lucide="rotate-ccw"></i>Nulstil demo</button>
       <div class="bro-st" id="broSt" hidden><b>Besked til Slack</b><span id="broTxt"></span></div>
     </div>
   </div>
   <button class="btn ghost small only-narrow" id="openOrder" hidden><i data-lucide="shopping-bag"></i>Bestilling <span class="count" id="narrowCount">0</span></button>
-  <div class="role" aria-label="Vis som"><button class="on" data-role="store"><i data-lucide="store"></i>Butik</button><button data-role="admin"><i data-lucide="shield-check"></i>Frankly · Casper</button></div>
-  <div class="lang"><button class="on">DK</button><button>EN</button></div>
 </header>
 
 <div class="scrim" id="scrim"></div>
 <nav class="drawer" id="drawer" aria-label="Navigation">
   <div class="drawer-head"><div class="logo" style="font-size:20px">frankly<sup>™</sup></div><button class="icon-btn" id="closeNav" aria-label="Luk menu"><i data-lucide="x"></i></button></div>
   <small>Naviger</small>
-  <button class="nav-item"><span class="ico"><i data-lucide="package-plus"></i></span><span><b>Nyt produktregistrering</b><span>Start et nyt salg</span></span><i class="chev" data-lucide="chevron-right"></i></button>
+  <button class="nav-item" data-soon="Ikke en del af prototypen. Findes i den rigtige portal."><span class="ico"><i data-lucide="package-plus"></i></span><span><b>Nyt produktregistrering</b><span>Start et nyt salg</span></span><i class="chev" data-lucide="chevron-right"></i></button>
   <button class="nav-item" data-nav="analytics"><span class="ico"><i data-lucide="bar-chart-3"></i></span><span><b>Analytics <em class="nav-new">Ny</em></b><span>Salg, butikker og produkter</span></span><i class="chev" data-lucide="chevron-right"></i></button>
-  <button class="nav-item"><span class="ico"><i data-lucide="graduation-cap"></i></span><span><b>Guides & uddannelse</b><span>Salgsflow, dækning, quizzer</span></span><i class="chev" data-lucide="chevron-right"></i></button>
+  <button class="nav-item" data-soon="Ikke en del af prototypen. Findes i den rigtige portal."><span class="ico"><i data-lucide="graduation-cap"></i></span><span><b>Guides & uddannelse</b><span>Salgsflow, dækning, quizzer</span></span><i class="chev" data-lucide="chevron-right"></i></button>
   <button class="nav-item active" data-nav="main"><span class="ico"><i data-lucide="layout-template"></i></span><span><b>Butiksmaterialer <em class="nav-new">Ny</em><em class="nav-unread" id="navUnread" hidden></em></b><span>Print og udstyr</span></span><i class="chev" data-lucide="chevron-right"></i></button>
-  <button class="nav-item"><span class="ico"><i data-lucide="life-buoy"></i></span><span><b>Support</b><span>Spørgsmål og hjælp</span></span><i class="chev" data-lucide="chevron-right"></i></button>
+  <button class="nav-item" data-soon="Ikke en del af prototypen. Findes i den rigtige portal."><span class="ico"><i data-lucide="life-buoy"></i></span><span><b>Support</b><span>Spørgsmål og hjælp</span></span><i class="chev" data-lucide="chevron-right"></i></button>
   <div class="drawer-foot">
     <div class="support">Kontakt & support<div><i data-lucide="mail"></i>shopper@franklyinsure.com</div><div><i data-lucide="phone"></i>+45 70 60 44 40</div></div>
-    <div class="me"><span class="avatar">GM</span><span style="flex:1;font-size:14px">greenmind-demo</span><button class="btn ghost small"><i data-lucide="log-out"></i>Log ud</button></div>
+    <div class="me"><span class="avatar">GM</span><span style="flex:1;font-size:14px">greenmind-demo</span><button class="btn ghost small" data-soon="Ikke en del af prototypen. Findes i den rigtige portal."><i data-lucide="log-out"></i>Log ud</button></div>
   </div>
 </nav>
 
@@ -815,25 +837,25 @@ const A1=hwCount("A-skilt","A1"), P50=hwCount("A-skilt","50×70"), A4=hwCount("T
 
 /* start = Figma-oplag ÷ 20 butikker */
 const items=[
-  {id:"a1main", section:"askilt", scene:"sign", name:"A1 hovedplakat", spec:"For- og bagside", unit:"sæt", pack:1, max:A1, render:"pair", front:"assets/a1-main-front.png", back:"assets/a1-main-back.png", w:92, h:130},
-  {id:"a1quote", section:"askilt", scene:"sign", name:"A1 citatplakat", spec:"Hård bagkant", unit:"stk", pack:1, max:A1*2, render:"hard", tone:"pink", front:"assets/a1-quote.png", w:100, h:142},
-  {id:"p5070", section:"askilt", scene:"sign", name:"50×70 hovedplakat", spec:"Samme motiv som A1 · for- og bagside", unit:"sæt", pack:1, max:P50, render:"pair", front:"assets/a1-main-front.png", back:"assets/a1-main-back.png", w:93, h:130},
-  {id:"a4", section:"tstand", scene:"tstand", name:"A4 T-stander-print", spec:"Samme print på begge sider", unit:"stk", pack:1, max:A4*2, render:"stack", front:"assets/a4-tstand.png", w:100, h:142},
-  {id:"a5co", section:"tstand", scene:"table", name:"A5 co-branded", spec:"Greenmind × Frankly", unit:"stk", pack:5, max:10, render:"stack", front:"assets/a5-cobrand.png", w:96, h:136},
-  {id:"pl-phone", section:"pris", scene:"price", name:"Telefon", spec:"A5 · for- og bagside", unit:"stk", pack:5, max:20, render:"pair", front:"assets/a5-phone-front.png", back:"assets/a5-phone-back.png", w:86, h:122},
-  {id:"pl-laptop", section:"pris", scene:"price", name:"Laptop", spec:"A5 · for- og bagside", unit:"stk", pack:5, max:20, render:"pair", front:"assets/a5-laptop.png", back:"assets/a5-laptop-back.png", w:86, h:122},
-  {id:"pl-tablet", section:"pris", scene:"price", name:"Tablet", spec:"A5 · for- og bagside", unit:"stk", pack:5, max:20, render:"pair", front:"assets/a5-tablet.png", back:"assets/a5-tablet-back.png", w:86, h:122},
-  {id:"pl-watch", section:"pris", scene:"price", name:"Smartwatch", spec:"A5 · for- og bagside", unit:"stk", pack:5, max:20, render:"pair", front:"assets/a5-watch.png", back:"assets/a5-watch-back.png", w:86, h:122},
-  {id:"pl-pc", section:"pris", scene:"price", name:"Stationær PC", spec:"A5 · for- og bagside", unit:"stk", pack:5, max:20, render:"pair", front:"assets/a5-pc.png", back:"assets/a5-pc-back.png", w:86, h:122},
-  {id:"a6", section:"disk", scene:"qr", name:"A6 QR-kort", spec:"Samme print på begge sider", unit:"stk", pack:5, max:10, render:"stack", tone:"pink", front:"assets/a6-qr.png", w:78, h:110},
+  {id:"a1main", section:"askilt", scene:"sign", name:"A1 hovedplakat", spec:"594 × 841 mm · for- og bagside", unit:"sæt", pack:1, max:A1, render:"pair", front:"assets/a1-main-front.png", back:"assets/a1-main-back.png", w:92, h:130},
+  {id:"a1quote", section:"askilt", scene:"sign", name:"A1 citatplakat", spec:"594 × 841 mm · hård bagkant", unit:"stk", pack:1, max:A1*2, render:"hard", tone:"pink", front:"assets/a1-quote.png", w:100, h:142},
+  {id:"p5070", section:"askilt", scene:"sign", name:"50×70 hovedplakat", spec:"500 × 700 mm · samme motiv som A1 · for- og bagside", unit:"sæt", pack:1, max:P50, render:"pair", front:"assets/a1-main-front.png", back:"assets/a1-main-back.png", w:93, h:130},
+  {id:"a4", section:"tstand", scene:"tstand", name:"A4 T-stander-print", spec:"210 × 297 mm · samme print på begge sider", unit:"stk", pack:1, max:A4*2, render:"stack", front:"assets/a4-tstand.png", w:100, h:142},
+  {id:"a5co", section:"tstand", scene:"table", name:"A5 co-branded", spec:"148 × 210 mm · Greenmind × Frankly", unit:"stk", pack:5, max:10, render:"stack", front:"assets/a5-cobrand.png", w:96, h:136},
+  {id:"pl-phone", section:"pris", scene:"price", name:"Telefon", spec:"A5 · 148 × 210 mm · for- og bagside", unit:"stk", pack:5, max:20, render:"pair", front:"assets/a5-phone-front.png", back:"assets/a5-phone-back.png", w:86, h:122},
+  {id:"pl-laptop", section:"pris", scene:"price", name:"Laptop", spec:"A5 · 148 × 210 mm · for- og bagside", unit:"stk", pack:5, max:20, render:"pair", front:"assets/a5-laptop.png", back:"assets/a5-laptop-back.png", w:86, h:122},
+  {id:"pl-tablet", section:"pris", scene:"price", name:"Tablet", spec:"A5 · 148 × 210 mm · for- og bagside", unit:"stk", pack:5, max:20, render:"pair", front:"assets/a5-tablet.png", back:"assets/a5-tablet-back.png", w:86, h:122},
+  {id:"pl-watch", section:"pris", scene:"price", name:"Smartwatch", spec:"A5 · 148 × 210 mm · for- og bagside", unit:"stk", pack:5, max:20, render:"pair", front:"assets/a5-watch.png", back:"assets/a5-watch-back.png", w:86, h:122},
+  {id:"pl-pc", section:"pris", scene:"price", name:"Stationær PC", spec:"A5 · 148 × 210 mm · for- og bagside", unit:"stk", pack:5, max:20, render:"pair", front:"assets/a5-pc.png", back:"assets/a5-pc-back.png", w:86, h:122},
+  {id:"a6", section:"disk", scene:"qr", name:"A6 QR-kort", spec:"105 × 148 mm · samme print på begge sider", unit:"stk", pack:5, max:10, render:"stack", tone:"pink", front:"assets/a6-qr.png", w:78, h:110},
   /* Brochuren: "in"-filerne er omslaget (forside, bagside og flap), "out"-filerne er indersiden */
   {id:"bro", section:"disk", scene:"bro", name:"Brochure", spec:"Tre-fløjet · 360 × 120 mm", unit:"stk", pack:25, max:100, render:"spread", front:"assets/brochure-in.png", back:"assets/brochure-out.png", w:192, h:64},
-  {id:"battle", section:"disk", scene:"battle", name:"A4 battlecards", spec:"A4 liggende · for- og bagside", unit:"stk", pack:1, max:2, render:"pair", land:true, front:"assets/battle-1.png", back:"assets/battle-2.png", w:150, h:106},
+  {id:"battle", section:"disk", scene:"battle", name:"A4 battlecards", spec:"297 × 210 mm · liggende · for- og bagside", unit:"stk", pack:1, max:2, render:"pair", land:true, front:"assets/battle-1.png", back:"assets/battle-2.png", w:150, h:106},
 ];
 const sections=[
+  {id:"pris", title:"Prislister", info:()=>"Vi sender altid den gældende version"},
   {id:"askilt", title:"Til A-skiltene", info:()=>`I har ${A1} × A1 og ${hwCount("A-skilt","50×70")} × 50×70`},
   {id:"tstand", title:"Til T-standerne", info:()=>`I har ${A4} × A4 og ${hwCount("T-stander","A5")} × A5`},
-  {id:"pris", title:"Prislister", info:()=>"Vi sender altid den gældende version"},
   {id:"disk", title:"Ved disken", info:()=>"Til kunden, og til jer bag disken"},
 ];
 /* Mål og badges. Alle tal er demo-tal: de rigtige mål skal regnes ud fra butikkernes egne salgstal. */
@@ -845,9 +867,9 @@ const mDone=[334,301,372, 352,348,318, 287,355,371, 346,362,355];
 const Q_GOAL=1000, Y_GOAL=4000;
 const hist26=[142,150,163,171,180,196,188,214,236,262,281,305];
 const PERIODS=[[1,"Denne måned"],[3,"3 mdr."],[6,"6 mdr."],[12,"12 mdr."]];
-const SELLERS=[["Amalie",.31,46,6],["Jonathan",.24,38,2],["Sara",.21,33,-1],["Malthe",.14,24,4],["Freja",.10,19,0]];
+const SELLERS=[["5262",.31,46,6],["6003",.24,38,2],["5418",.21,33,-1],["6127",.14,24,4],["5730",.10,19,0]];
 const PRODUCTS=[["Telefon",.58,44],["Laptop",.22,36],["Smartwatch",.07,23],["Tablet",.09,19],["Stationær PC",.04,14]];
-const STORES=[["Demo-butik 7",1.32],["Demo-butik 12",1.21],["Demo-butik 3",1.08],[null,1],["Demo-butik 9",.94]];
+const STORES=[7,12,3,null,9,15,1,18,5,11,2,16,8,14,6,19,10,13,17].map((n,i)=>[n?`Greenmind ${String(n).padStart(2,"0")}`:null,[1.32,1.21,1.08,1,.94,.9,.86,.81,.77,.72,.68,.63,.59,.54,.5,.45,.4,.34,.27][i]]);
 const state={
   role:"store", view:"main", tab:"print", month:4, sales:212, period:6,
   order:{}, rewards:[], claimed:new Set(["merch","q1"]),
@@ -860,10 +882,15 @@ const state={
     {id:"#1007", store:store.name, date:"9. okt.", by:"Amalie", lines:[{name:"A4 T-stander-print",qty:4,ok:0,unit:"stk",pack:1}], items:"A4 T-stander-print (4 stk)", status:"no", msg:"I har stadig 5 i butikken fra startpakken, og plads til 4 i standerne. Skriv endelig igen, når de er ved at slippe op.", step:1},
   ],
   others:[
-    {id:"#1040", store:"Greenmind · demo-butik 2", addr:"Demovej 4, 8000 Aarhus C", time:"14.37", date:"I går", by:"Mads", lines:[{name:"A1 hovedplakat",qty:1,ok:1,unit:"sæt",pack:1},{name:"Prisliste · Laptop",qty:10,ok:10,unit:"stk",pack:5}], reasons:["Slidt eller ødelagt"], note:"Plakaten i A-skiltet er blevet våd og bølget.", status:"wait", step:0, due:"torsdag 3. december"},
+    {id:"#1040", store:"Greenmind · demo-butik 2", addr:"Demovej 4, 8000 Aarhus C", time:"14.37", date:"I går", by:"Mads", lines:[{name:"A1 hovedplakat",qty:1,ok:1,unit:"sæt",pack:1},{name:"Prisliste · Laptop",qty:10,ok:10,unit:"stk",pack:5}], reasons:["Slidt eller ødelagt"], note:"Plakaten i A-skiltet er blevet våd og bølget.", status:"wait", step:0, due:"torsdag 3. december", late:true},
     {id:"#1038", store:"Greenmind · demo-butik 3", addr:"Demostræde 21, 5000 Odense C", time:"09.05", date:"30. nov.", by:"Sara", lines:[{name:"Brochure",qty:100,ok:100,unit:"stk",pack:25},{name:"A6 QR-kort",qty:10,ok:10,unit:"stk",pack:5}], reasons:["Kampagne"], note:"", status:"wait", step:0, due:"i dag"},
   ],
 };
+
+/* Gem bestillinger i browseren, så de overlever en genindlæsning. Kun på denne enhed. */
+const SAVE_KEY="instore-demo-v2";
+function save(){ try{ localStorage.setItem(SAVE_KEY,JSON.stringify({history:state.history,others:state.others,lastOrder:state.lastOrder})); }catch(e){} }
+try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)||"null"); if(s&&Array.isArray(s.history)&&Array.isArray(s.others)){ state.history=s.history; state.others=s.others; state.lastOrder=s.lastOrder||state.lastOrder; } }catch(e){}
 
 /* ================= Helpers ================= */
 const $=s=>document.querySelector(s);
@@ -912,6 +939,7 @@ const SHOTS={
   p5070:["A-skiltet lige inden for døren med hovedplakatens anden side",38],
   a1quote:["A-skiltet midt i butikken med citatplakaten",45],
   a4:["T-standeren på disken, mens I taler med kunden",38],
+  a5co:["A5-standeren på udstillingsbordet mellem to telefoner",42],
   "pl-phone":["Prislisten for telefon i standeren og en stak ved siden af",28],
   "pl-laptop":["Prislisten for laptop i standeren på disken",66],
   "pl-tablet":["Prislisten for tablet i standeren ved kassen",40],
@@ -990,7 +1018,7 @@ function itemCard(it){
   return `<article class="card ${state.order[it.id]?"in-order":""}">
     <div class="tile t-${tone} ${it.soon?"static":""}" ${it.soon?"":`data-preview="${it.id}" tabindex="0" role="button" aria-label="Se ${fullName(it)} stort og i butikken"`}>
       ${it.soon?`<span class="tag">På vej</span>`:it.back?`<span class="tag">2 sider</span>`:""}${paper(it)}
-      ${it.soon?"":`<div class="scene" aria-hidden="true">${scene(it)}<span class="scene-chip"><i data-lucide="store"></i>I butikken</span></div>`}</div>
+      ${it.soon?"":`<div class="scene" aria-hidden="true">${scene(it)}</div><button class="scene-chip" data-scene-open="${it.id}" aria-label="Se ${fullName(it)} i butikken"><i data-lucide="store"></i>Se i butikken</button>`}</div>
     <div class="card-body"><h4>${it.name}</h4><p>${it.spec}</p>
       <div class="card-foot">${it.soon?`<div class="soon">${it.soon}</div>`:action(it)}</div></div></article>`;
 }
@@ -1099,7 +1127,7 @@ function analyticsView(){
       <div class="sec-head"><h3>Sådan sælger I mere</h3><span>Ud fra jeres egne tal</span></div>
       <div class="tips">
         <div class="tipc"><span class="n">1</span><h4>Størst mulighed: tablets</h4><p>Tablets står kun for 9 % af jeres Frankly-salg, mod 58 % for telefoner. Stil prislisten frem ved tablets.</p><button class="btn ghost small" data-tip-add="pl-tablet"><i data-lucide="plus"></i>Bestil prisliste · Tablet</button></div>
-        <div class="tipc"><span class="n">2</span><h4>Lær af Amalie</h4><p>Amalie står for 31 % af butikkens Frankly-salg. Bed hende vise resten af holdet, hvordan hun spørger.</p><button class="btn ghost small" data-soon="Guides & uddannelse er ikke med i prototypen endnu">Se guiden til salgssamtalen<i data-lucide="arrow-right"></i></button></div>
+        <div class="tipc"><span class="n">2</span><h4>Lær af jeres bedste sælger</h4><p>Sælger 5262 står for 31 % af butikkens Frankly-salg. Bed vedkommende vise resten af holdet, hvordan man spørger.</p><button class="btn ghost small" data-soon="Guides & uddannelse er ikke med i prototypen endnu">Se guiden til salgssamtalen<i data-lucide="arrow-right"></i></button></div>
         <div class="tipc"><span class="n">3</span><h4>${tip3[0]}</h4><p>${tip3[1]}</p><button class="btn ghost small" data-scroll="an-wheel">Se årshjulet<i data-lucide="arrow-up"></i></button></div>
       </div>
     </section>`;
@@ -1112,10 +1140,11 @@ function analyticsView(){
           <div class="an-pcs">${prods.map(([n,sh],i)=>`<div class="an-pc" data-i="${i}" style="--i:${i}"><span class="an-pc-i"><i data-lucide="${ICO[n]||"package"}"></i></span><span class="an-pc-n"><i style="background:${SHADE[i]}"></i>${n}</span><b>${cnt(Math.round(sh*100))} %</b><small>${cnt(Math.round(tot*sh))} salg</small></div>`).join("")}</div></div>`;
   /* Sælgere: demo-tal. Rigtige tal kræver data pr. sælger. */
   const sMax=Math.max(...SELLERS.map(x=>x[1]));
-  const sellers=`<div class="pan an-in" style="--d:4"><h4>Sælgere</h4><p class="pan-sub">${pLabel} · udvikling mod perioden før</p>
-          <ol class="an-sell">${SELLERS.map(([n,sh,r,d],i)=>`<li style="--i:${i}"><span class="avatar sm">${n[0]}</span><span class="sn"><span>${n}</span>${i?"":`<span class="best">Flest salg</span>`}</span><span class="rb"><i style="width:${(sh/sMax*100).toFixed(1)}%"></i></span><span class="rv">${cnt(Math.round(tot*sh))} salg</span><span class="dl ${d>0?"up":d<0?"down":""}"><i data-lucide="${d>0?"trending-up":d<0?"trending-down":"minus"}"></i>${d>0?"+":""}${d} %</span></li>`).join("")}</ol></div>`;
+  const sellers=`<div class="pan an-in" style="--d:4"><h4>Sælgere</h4><p class="pan-sub">${pLabel} · udvikling mod perioden før · vist med sælger-ID</p>
+          <ol class="an-sell">${SELLERS.map(([n,sh,r,d],i)=>`<li style="--i:${i}"><span class="avatar sm"><i data-lucide="user"></i></span><span class="sn"><span>Sælger ${n}</span>${i?"":`<span class="best">Flest salg</span>`}</span><span class="rb"><i style="width:${(sh/sMax*100).toFixed(1)}%"></i></span><span class="rv">${cnt(Math.round(tot*sh))} salg</span><span class="dl ${d>0?"up":d<0?"down":""}"><i data-lucide="${d>0?"trending-up":d<0?"trending-down":"minus"}"></i>${d>0?"+":""}${d} %</span></li>`).join("")}</ol></div>`;
   const ranking=`<div class="pan an-in" style="--d:3"><h4>Butikkerne i Greenmind</h4><p class="pan-sub">${pLabel} · 19 butikker i alt</p>
-          <ol class="an-rank">${STORES.map(([n,f],i)=>`<li class="${n?"":"you"}" style="--i:${i}"><span class="rk">${i+1}</span><span class="rn">${n||"Jeres butik"}</span><span class="rv">${cnt(Math.round(tot*f))} salg</span><span class="rb"><i style="width:${(f/maxF*100).toFixed(1)}%"></i></span></li>`).join("")}</ol></div>`;
+          <ol class="an-rank">${STORES.map(([n,f],i)=>state.rankAll||i<5||!n?`<li class="${n?"":"you"}" style="--i:${Math.min(i,6)}"><span class="rk">${i+1}</span><span class="rn">${n||"Jeres butik"}</span><span class="rv">${cnt(Math.round(tot*f))} salg</span><span class="rb"><i style="width:${(f/maxF*100).toFixed(1)}%"></i></span></li>`:"").join("")}</ol>
+          <button class="btn ghost small an-more" data-rank-toggle="1" aria-expanded="${!!state.rankAll}"><i data-lucide="${state.rankAll?"chevron-up":"chevron-down"}"></i>${state.rankAll?"Vis kun top 5":"Vis alle 19 butikker"}</button></div>`;
   const sel=all.slice(-k), full=sel.slice(0,-1), bestM=sel.reduce((a,x)=>x.v>a.v?x:a,sel[0]), lastM=all[all.length-2], yoy=all[all.length-13];
   const mini=k===1
     ?[["Sidste måned",`${nf(lastM.v)} salg`],[`${cap(MON[m])} sidste år`,`${nf(yoy.v)} salg`]]
@@ -1123,7 +1152,10 @@ function analyticsView(){
   const hero=`<div class="pan an-hero an-in" style="--d:0">
         <div class="an-big"><span class="an-kick">Frankly-salg</span><b class="an-num">${cnt(tot)}</b><span class="an-per">${pLabel}</span>
           ${k===1?`<span class="an-chip live"><i></i>${left?`${nf(left)} salg til månedens ${v2?"badge":"mål"}`:"Månedens mål er nået"}</span>`:delta===null?"":`<span class="an-chip ${delta>0?"up":""}"><i data-lucide="${delta>0?"trending-up":delta<0?"trending-down":"minus"}"></i>${delta>0?"+":""}${delta} % mod de ${k} måneder før</span>`}
-          <dl class="an-mini">${mini.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div>
+          <dl class="an-mini">${mini.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+          <div class="an-goal" role="img" aria-label="Månedens mål: ${nf(state.sales)} af ${nf(mGoal[m])} salg"><div class="an-goal-h"><span>Månedens mål · ${MON[m]}</span><b>${nf(state.sales)} af ${nf(mGoal[m])} salg</b></div>
+            <div class="an-goal-b"><i style="width:${Math.min(100,Math.round(state.sales/mGoal[m]*100))}%"></i></div>
+            <small>${Math.round(state.sales/mGoal[m]*100)} % nået · ${left?`${nf(left)} salg tilbage`:"målet er nået"}</small></div></div>
         <div class="an-plot"><div class="an-plot-h"><h4>Pr. måned</h4><span>${k<6?"Den valgte periode er mørk. ":""}Den stribede måned er i gang.</span></div>
           <div class="chart">${chart}</div><div class="chart-key"><i></i>Månedens mål (fra ${YEAR})</div></div>
       </div>`;
@@ -1175,17 +1207,20 @@ function hardwareTab(){
       <button class="btn ghost small" data-goto="${h.section}">Se print til ${h.type==="A-skilt"?"skiltet":"standeren"}<i data-lucide="arrow-right"></i></button>
     </div></article>`).join("")}</div>`;
 }
-const ST={wait:"Afventer svar", ok:"Godkendt", part:"Godkendt med ændringer", no:"Ikke sendt", ship:"Afsendt"};
-const ST_ICO={wait:"clock-3", ok:"check", part:"check", no:"x", ship:"truck"};
+const ST={wait:"Afventer svar", ok:"Godkendt", part:"Godkendt med ændringer", no:"Ikke sendt", ship:"Afsendt", cancel:"Fortrudt"};
+const ST_ICO={wait:"clock-3", ok:"check", part:"check", no:"x", ship:"truck", cancel:"undo-2"};
 const stPill=s=>`<span class="st ${s}"><i data-lucide="${ST_ICO[s]}"></i>${ST[s]}</span>`;
 const prog=o=>`<div class="prog ${o.status}">${[0,1,2,3].map(i=>`<span class="${i<=o.step?"on":""}"></span>`).join("")}</div><div class="prog-l">${["Modtaget","Godkendt","Til tryk","Afsendt"].map((t,i)=>`<span class="${i===o.step?"now":""}">${t}</span>`).join("")}</div>`;
 function ordersTab(){
   return `<div class="orders">${state.history.map(o=>`<article class="ord ${o.fresh?"fresh":""}">
     <div class="ord-top"><span class="ord-id">${o.id}</span>${stPill(o.status)}<span class="ord-date">${o.date} · bestilt af ${o.by}</span>${o.fresh?`<span class="newtag">${o.fresh}</span>`:""}</div>
     <p class="ord-items">${o.items}</p>
-    ${o.status!=="no"?prog(o):""}
-    ${o.msg?`<div class="ord-msg"><span class="avatar">C</span><div><b>Casper fra Frankly</b><br>${o.msg}</div></div>`:""}
-    ${o.status==="wait"?`<div class="ord-msg"><i data-lucide="clock-3"></i><div>Casper svarer senest <b>${o.due}</b>. Svaret står her, uanset om vi sender eller ej, og hvis ikke, hvorfor.</div></div>`:""}
+    ${(o.reasons&&o.reasons.length)||o.note?`<p class="ord-own">${o.reasons&&o.reasons.length?`Hvorfor: ${esc(o.reasons.join(", "))}. `:""}${o.note?`Jeres besked: "${esc(o.note)}"`:""}</p>`:""}
+    ${o.status!=="no"&&o.status!=="cancel"?prog(o):""}
+    ${o.status==="cancel"?`<div class="ord-msg"><i data-lucide="undo-2"></i><div>I har fortrudt bestillingen. Vi sender ikke noget. I kan altid bestille igen.</div></div>`:""}
+    ${o.msg?`<div class="ord-msg"><span class="avatar">C</span><div><b>Casper fra Frankly</b><br>${esc(o.msg)}</div></div>`:""}
+    ${o.status==="wait"?`<div class="ord-msg"><i data-lucide="clock-3"></i><div>${o.late?`Svaret er lidt forsinket. Casper svarer hurtigst muligt.`:`Casper svarer senest <b>${o.due}</b>.`} Svaret står her, uanset om vi sender eller ej, og hvis ikke, hvorfor.</div></div>
+      ${state.cancelAsk===o.id?`<div class="ord-undo"><b>Vil I fortryde bestillingen?</b><button class="btn small" data-cancel-yes="${o.id}">Ja, fortryd</button><button class="btn ghost small" data-cancel-no="1">Nej, behold</button></div>`:`<button class="linkbtn" data-cancel-ask="${o.id}">Fortryd bestilling</button>`}`:""}
   </article>`).join("")}</div>`;
 }
 function orderPanel(){
@@ -1320,7 +1355,7 @@ const slackRich=o=>`<div class="slk">
       ${slackFoot(o)}
     </div></div></div></div>`;
 function reqCard(o){
-  const a=state.adm[o.id]||{}, wait=o.status==="wait", hot=o.due==="i dag";
+  const a=state.adm[o.id]||{}, wait=o.status==="wait", hot=o.due==="i dag"||o.late;
   const lines=o.lines.map((l,i)=>`<div class="rl"><div class="rl-name">${lineThumb(l)}<span>${l.name}</span></div>
     <div class="asked">${l.reward?"Præmie":`Ønsket: ${l.ok!==l.qty?`<s>${l.qty}</s>`:l.qty} ${l.unit}`}</div>
     ${wait&&!l.reward?`<div class="stepper"><button data-adm-step="${o.id}:${i}:-1" ${l.ok<=0?"disabled":""} aria-label="Færre"><i data-lucide="minus"></i></button><output>${l.ok} ${l.unit}</output><button data-adm-step="${o.id}:${i}:1" ${l.ok>=l.qty?"disabled":""} aria-label="Flere"><i data-lucide="plus"></i></button></div>`:`<div class="fixed">${l.reward?"Ja":l.ok+" "+l.unit}</div>`}</div>`).join("");
@@ -1328,8 +1363,10 @@ function reqCard(o){
   if(!wait){
     const nextLbl=o.step===1?"Markér som sendt til tryk":o.step===2?"Markér som afsendt":"";
     side=`${o.msg?`<div class="q">${o.msg}</div><div class="sees">Sendt til butikken og ${store.contact}.</div>`:""}
-      ${o.status!=="no"?prog(o):""}
-      ${o.status!=="no"&&nextLbl?`<div class="req-actions"><button class="btn ghost small" data-adm-advance="${o.id}">${nextLbl}<i data-lucide="arrow-right"></i></button></div>`:""}`;
+      ${o.status==="cancel"?`<div class="sees">Butikken har fortrudt bestillingen. Der skal ikke sendes noget.</div>`:""}
+      ${o.status!=="no"&&o.status!=="cancel"?prog(o):""}
+      ${o.status!=="cancel"&&o.step<=1?`<button class="linkbtn" data-adm-undo="${o.id}">Fortryd svar</button>`:""}
+      ${o.status!=="no"&&o.status!=="cancel"&&nextLbl?`<div class="req-actions"><button class="btn ghost small" data-adm-advance="${o.id}">${nextLbl}<i data-lucide="arrow-right"></i></button></div>`:""}`;
   } else if(a.mode==="decline"){
     side=`<b>Hvorfor sender vi ikke?</b>
       <div class="chips">${Object.keys(DECLINE).map(k=>`<button class="chip ${a.reason===k?"on":""}" data-adm-reason="${o.id}:${k}">${k}</button>`).join("")}</div>
@@ -1344,13 +1381,13 @@ function reqCard(o){
       <div class="req-actions"><button class="btn" data-adm-do="${o.id}:${ch?"part":"ok"}"><i data-lucide="check"></i>${ch?"Godkend med ændringer":"Godkend"}</button><button class="btn ghost" data-adm-decline="${o.id}">Afvis</button></div>`;
   }
   return `<article class="req" data-req="${o.id}"><div class="req-head"><span class="store">${o.store}</span><span class="meta">${o.id} · ${o.date} · bestilt af ${o.by}</span>
-    <span class="due">${wait?`<span class="st ${hot?"no":"wait"}"><span class="dot"></span>Svar senest ${o.due}</span>`:stPill(o.status)}</span></div>
+    <span class="due">${wait?`<span class="st ${hot?"no":"wait"}"><span class="dot"></span>${o.late?`Over fristen · skulle svares ${o.due}`:`Svar senest ${o.due}`}</span>`:stPill(o.status)}</span></div>
     <div class="req-body"><div class="req-lines">${lines}</div><div class="req-side">${side}</div></div>
     <details class="slack" data-slk-d="${o.id}" ${state.slkOpen[o.id]?"open":""}><summary><i data-lucide="message-square" style="width:14px;height:14px"></i>${state.v2?"2.0-idé: Slack-besked med knapper":"Vis beskeden i Slack"}</summary>${slackMsg(o)}</details></article>`;
 }
-const rank=o=>o.status!=="wait"?2:o.due==="i dag"?0:1;
+const rank=o=>o.status!=="wait"?3:o.late?0:o.due==="i dag"?1:2;
 function adminView(){
-  const all=allReq(), waiting=all.filter(o=>o.status==="wait"), today=waiting.filter(o=>o.due==="i dag").length;
+  const all=allReq(), waiting=all.filter(o=>o.status==="wait"), today=waiting.filter(o=>o.due==="i dag"||o.late).length;
   const list=all.filter(o=>state.adminFilter==="all"||o.status==="wait").sort((a,b)=>rank(a)-rank(b));
   return `<div class="full">
     <span class="crumb"><span class="dot"></span>Frankly · internt</span>
@@ -1371,7 +1408,7 @@ function syncFooter(){ $("#narrowCount").textContent=orderCount(); }
 function render(){
   const page=$("#page");
   document.querySelectorAll("[data-role]").forEach(b=>b.classList.toggle("on",b.dataset.role===state.role));
-  $(".proto-wrap").hidden=state.role==="admin";
+  $("#admFlag").hidden=state.role!=="admin"; $("#v2Tog").closest("label").hidden=state.role==="admin"; if(state.role==="admin") $("#demoV2").hidden=true; else $("#demoV2").hidden=!state.v2; save();
   document.querySelectorAll(".nav-item[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===(state.view==="analytics"?"analytics":"main")));
   const hero=$("#hero"), showHero=state.role==="store"&&state.view==="main";
   hero.hidden=!showHero; hero.classList.toggle("no-ms",!state.v2);
@@ -1434,12 +1471,16 @@ document.addEventListener("click",e=>{
   if(d.claim){ openClaim(d.claim); return; }
   if(t.id==="sameAsLast"){ state.order={...state.lastOrder}; state.tab="print"; render(); toast("Fyldt ud som sidst. Ret antal, hvis det skal være anderledes"); return; }
   if(d.home){ state.view="main"; state.tab=d.home; render(); window.scrollTo(0,0); return; }
+  if(t.id==="resetDemo"){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} location.reload(); return; }
   if(t.id==="closeOrder"){ closeSide(); return; }
   if(t.id==="openOrder"){ $("#side").classList.add("on"); $("#scrim").classList.add("on"); return; }
   if(t.id==="protoBtn"){ const p=$("#demoPop"); p.hidden=!p.hidden; t.setAttribute("aria-expanded",!p.hidden); return; }
   if(t.id==="menuBtn"){ $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); return; }
   if(t.id==="closeNav"){ $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); return; }
   if(t.id==="sendBtn"){ send(); return; }
+  if(d.cancelAsk){ state.cancelAsk=d.cancelAsk; render(); return; }
+  if(d.cancelNo){ state.cancelAsk=null; render(); return; }
+  if(d.cancelYes){ const o=state.history.find(x=>x.id===d.cancelYes); state.cancelAsk=null; if(!o||o.status!=="wait"){ render(); toast("Casper har allerede svaret, så den kan ikke fortrydes"); return; } o.status="cancel"; o.step=0; o.msg=null; render(); toast("Bestillingen er fortrudt"); return; }
   /* admin */
   if(d.admFilter){ state.adminFilter=d.admFilter; render(); return; }
   if(d.admStep){ const [id,i,dir]=d.admStep.split(":"), o=findReq(id), l=o.lines[+i]; l.ok=Math.max(0,Math.min(l.qty,l.ok+(+dir)*l.pack)); (state.adm[id]||(state.adm[id]={})).msg=undefined; render(); return; }
@@ -1448,9 +1489,11 @@ document.addEventListener("click",e=>{
   if(d.admReason){ const [id,k]=d.admReason.split(":"); state.adm[id]={mode:"decline",reason:k,msg:DECLINE[k]}; render(); return; }
   if(d.admDo){ const [id,st]=d.admDo.split(":"), o=findReq(id), a=state.adm[id]||{};
     const msg=(a.msg!==undefined?a.msg:(st==="part"?changeMsg(o):"")).trim();
+    if(st==="part"&&o.lines.every(l=>!l.ok)){ toast("Alt er sat til 0. Brug Afvis, så butikken får en grund"); return; }
     if(st==="part"&&!msg){ toast("Skriv en kort besked om ændringen først"); return; }
     o.status=st; o.msg=msg||null; o.step=1; o.doneAt=slkTime(); if(state.history.includes(o)) o.unread="Nyt svar"; o.items=o.lines.map(lineTxt).join(", "); state.adm[id]={}; broPush(o);
     render(); toast(st==="no"?"Afvist. Butikken og Greenmind kan se svaret":"Godkendt. Butikken og Greenmind kan se svaret"); return; }
+  if(d.admUndo){ const o=findReq(d.admUndo); if(o.step>1||o.status==="cancel") return; o.status="wait"; o.msg=null; o.step=0; o.doneAt=null; o.lines.forEach(l=>l.ok=l.qty); o.items=o.lines.map(lineTxt).join(", "); if(state.history.includes(o)){ o.unread=false; o.fresh=false; } state.adm[o.id]={}; broPush(o); render(); toast("Svaret er trukket tilbage. Bestillingen afventer igen"); return; }
   if(d.admAdvance){ const o=findReq(d.admAdvance); o.step=Math.min(3,o.step+1); if(o.step===3) o.status="ship"; if(state.history.includes(o)) o.unread="Ny status"; broPush(o); render(); toast(o.step===3?"Markeret som afsendt":"Markeret som sendt til tryk"); return; }
 });
 document.addEventListener("change",e=>{ const t=e.target; if(t.id==="v2Tog"){ state.v2=t.checked; if(!state.v2) state.rewards=[]; $("#demoV2").hidden=!state.v2; render(); } });
@@ -1482,7 +1525,7 @@ function send(){
   const lines=items.filter(i=>state.order[i.id]).map(i=>({name:fullName(i), qty:units(i), ok:units(i), unit:i.unit, pack:i.pack}))
     .concat(state.rewards.map(r=>({name:r.title+(r.note?` · ${r.note}`:""), qty:1, ok:1, unit:"", pack:1, reward:true})));
   state.lastOrder={...state.order};
-  state.history.unshift({id:"#10"+(42+state.history.length), store:store.name, addr:store.address, time:new Date().toLocaleTimeString("da-DK",{hour:"2-digit",minute:"2-digit"}), date:"I dag", by:state.name.trim(), lines, items:lines.map(lineTxt).join(", "), reasons:[...state.reasons], note:state.note.trim(), status:"wait", step:0, due:fmtDate(addWorkdays(new Date(),2))});
+  state.history.unshift({id:"#10"+(42+state.history.length), store:store.name, addr:store.address, time:new Date().toLocaleTimeString("da-DK",{hour:"2-digit",minute:"2-digit"}), date:"I dag", by:state.name.trim().replace(/[<>]/g,"").slice(0,60), lines, items:lines.map(lineTxt).join(", "), reasons:[...state.reasons], note:state.note.trim(), status:"wait", step:0, due:fmtDate(addWorkdays(new Date(),2))});
   state.rewards.forEach(r=>state.claimed.add(r.id));
   broSend(state.history[0]);
   state.order={}; state.rewards=[]; state.reasons.clear(); state.note=""; state.nameErr=false;
@@ -1512,9 +1555,11 @@ function confetti(){
 document.addEventListener("click",e=>{ if(e.target.closest("[data-confetti]")) confetti(); });
 
 /* ================= Modals ================= */
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-rank-toggle]"); if(b){ e.stopPropagation(); state.rankAll=!state.rankAll; render(); const r=document.querySelector(".an-rank"); if(r&&!state.rankAll) r.scrollIntoView({block:"center"}); } },true);
+document.addEventListener("click",e=>{ const sc=e.target.closest&&e.target.closest("[data-scene-open]"); if(sc){ e.stopPropagation(); e.preventDefault(); openPreview(sc.dataset.sceneOpen,"scene"); } },true);
 const modal=$("#modal"), box=$("#modalBox");
 modal.addEventListener("click",e=>{ if(e.target===modal||e.target.closest(".modal-close")) modal.classList.remove("on"); });
-function openPreview(id){
+function openPreview(id,start){
   const it=byId(id), two=!!it.back, bro=it.render==="spread", wide=bro||it.land;
   const sheet=src=>wide
     ? `<div class="paper${bro?" folds":""}" style="width:min(${bro?800:760}px,100%);aspect-ratio:${it.w}/${it.h};background-image:url(${src})"></div>`
@@ -1531,6 +1576,7 @@ function openPreview(id){
     <div class="flip">${opts.map(([k,l],i)=>`<button class="${i?"":"on"}" data-side="${k}">${l}</button>`).join("")}</div></div>`;
   box.querySelectorAll("[data-side]").forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); box.querySelectorAll("[data-side]").forEach(x=>x.classList.toggle("on",x===b)); const s=$("#lbStage"); s.className="lb-stage "+tone(b.dataset.side); s.innerHTML=stage(b.dataset.side); icons(); });
   modal.classList.add("on"); icons();
+  if(start){ const sb=box.querySelector(`[data-side="${start}"]`); if(sb) sb.click(); }
 }
 function openClaim(id){
   const m=rewardList().find(x=>x.id===id); if(!m) return;
@@ -1560,6 +1606,7 @@ function broDirect(o){
   if(o.reasons&&o.reasons.length) parts.push(`Hvorfor: ${broClean(o.reasons.join(", "))}.`);
   if(o.note) parts.push(`Besked fra butikken: "${broClean(o.note).slice(0,600)}"`);
   parts.push(`Svar senest ${broClean(o.due)||"inden for 2 hverdage"}.`);
+  if(/^https?:$/.test(location.protocol)) parts.push(`Åbn bestillingen: ${location.origin}${location.pathname}?casper=${encodeURIComponent(o.id)}`);
   fetch(BRO.hook,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({tekst:parts.join(" \n")})})
     .then(r=>r.json()).then(j=>{ BRO.err=j&&j.ok?"":"Den sidste bestilling kom ikke over i Slack. Slack afviste beskeden."; })
     .catch(()=>{ BRO.err="Den sidste bestilling kom ikke over i Slack."; }).finally(()=>broStatus(BRO_OK)); }
@@ -1573,7 +1620,7 @@ async function broSync(first){
   broStatus(j.health); let ch=false, news=false;
   j.orders.forEach(b=>{
     let o=state.history.find(x=>x.id===b.id);
-    if(o&&(BRO.rev[b.id]||0)>=b.rev) return;
+    if(o&&((BRO.rev[b.id]||0)>=b.rev||o.status==="cancel")) return;
     BRO.rev[b.id]=b.rev;
     if(!o){ o={...b.order,status:"wait",step:0}; state.history.unshift(o); ch=true; }
     const was=o.status;
@@ -1595,6 +1642,7 @@ async function broStart(){
 }
 
 render();
+if(!["localhost","127.0.0.1"].includes(location.hostname)){ const want=new URLSearchParams(location.search).get("casper"); if(want){ const o=findReq(want); state.role="admin"; state.view="main"; state.adminFilter=o&&o.status!=="wait"?"all":"wait"; render(); const el=o&&document.querySelector(`[data-req="${want}"]`); if(el) el.scrollIntoView({block:"center"}); else toast("Bestillingen ligger ikke i denne browser endnu. Det kommer med den rigtige portal"); } }
 if(window.INSTORE_SLACK){ try{ BRO.hook=atob(String(window.INSTORE_SLACK).split("").reverse().join("")); }catch(e){} if(/^https:\/\/hooks\.slack\.com\//.test(BRO.hook||"")||window.INSTORE_SLACK_TEST) broStatus(BRO_OK); else BRO.hook=""; }
 else if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) broStart();
 </script>
